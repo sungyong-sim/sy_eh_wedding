@@ -158,7 +158,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visib
 <script>
 {
 // 실제 방명록 연동 시 Google Apps Script 웹앱 URL 입력 (외부 호스팅에서만 동작)
-const GAS_URL = "";
+const GAS_URL = "https://script.google.com/macros/s/AKfycbyAVARHTqROFF5sk2qRSiDVYxum7mRnP7ftjN0fVMi2mGsD2TgCxQLAK64AhlrD1DT5/exec";
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast = t => { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1600); };
