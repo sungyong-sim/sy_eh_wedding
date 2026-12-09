@@ -34,11 +34,11 @@ function doPost(e) {
     if (b.action === "rsvp") {
       const ss = SpreadsheetApp.getActiveSpreadsheet();
       const sh = ss.getSheetByName("참석여부") || ss.insertSheet("참석여부");
-      if (sh.getLastRow() === 0) sh.appendRow(["제출시각", "구분", "성함", "참석", "인원", "식사"]);
+      if (sh.getLastRow() === 0) sh.appendRow(["제출시각", "구분", "성함", "참석", "인원"]);
       const name = String(b.name || "").slice(0, 20).trim();
       if (!name) return out({ ok: false });
       const at = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy.MM.dd HH:mm");
-      sh.appendRow([at, String(b.side || ""), name, String(b.attend || ""), Number(b.count) || 0, String(b.meal || "")]);
+      sh.appendRow([at, String(b.side || ""), name, String(b.attend || ""), Number(b.count) || 0]);
       return out({ ok: true });
     }
     if (b.action === "delete") {

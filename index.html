@@ -117,7 +117,6 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visib
     <div><div class="lab">참석 여부</div><div class="seg"><label><input type="radio" name="attend" value="참석" required><span>참석</span></label><label><input type="radio" name="attend" value="불참"><span>불참</span></label></div></div>
     <div><div class="lab">성함</div><input class="txt" name="name" maxlength="20" required placeholder="이름" aria-label="성함"></div>
     <div class="ifgo"><div class="lab">참석 인원 (본인 포함)</div><input class="txt" name="count" type="number" min="1" max="20" value="1" inputmode="numeric" aria-label="참석 인원"></div>
-    <div class="ifgo"><div class="lab">식사 여부</div><div class="seg"><label><input type="radio" name="meal" value="예정" checked><span>예정</span></label><label><input type="radio" name="meal" value="안 함"><span>안 함</span></label><label><input type="radio" name="meal" value="미정"><span>미정</span></label></div></div>
     <button class="submit" type="submit">참석 여부 전달하기</button>
   </form>
 </section>
@@ -256,7 +255,7 @@ rf.addEventListener("change", () => { const no = rf.attend.value === "불참"; r
 rf.addEventListener("submit", async ev => {
   ev.preventDefault();
   const no = rf.attend.value === "불참";
-  const body = { action: "rsvp", side: rf.side.value, attend: rf.attend.value, name: rf.name.value.trim(), count: no ? 0 : Number(rf.count.value) || 1, meal: no ? "" : rf.meal.value };
+  const body = { action: "rsvp", side: rf.side.value, attend: rf.attend.value, name: rf.name.value.trim(), count: no ? 0 : Number(rf.count.value) || 1 };
   if (!body.name) return;
   const btn = rf.querySelector(".submit"); btn.disabled = true;
   try {
