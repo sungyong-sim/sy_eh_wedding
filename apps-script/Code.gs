@@ -1,5 +1,6 @@
 // 구글 시트 > 확장 프로그램 > Apps Script 에 붙여넣기
-// 시트 열: id | name | msg | pwHash | date | hidden
+// 첫 번째 시트(방명록) 열: id | name | msg | pwHash | date | hidden
+// 참석여부 시트는 첫 제출 때 자동 생성
 const SHEET = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
 
 function hash(pw) {
@@ -28,6 +29,16 @@ function doPost(e) {
       if (!name || !msg) return out({ ok: false });
       const date = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy.MM.dd");
       SHEET.appendRow([Utilities.getUuid(), name, msg, hash(b.pw), date, ""]);
+      return out({ ok: true });
+    }
+    if (b.action === "rsvp") {
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      const sh = ss.getSheetByName("참석여부") || ss.insertSheet("참석여부");
+      if (sh.getLastRow() === 0) sh.appendRow(["제출시각", "구분", "성함", "참석", "인원", "식사"]);
+      const name = String(b.name || "").slice(0, 20).trim();
+      if (!name) return out({ ok: false });
+      const at = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy.MM.dd HH:mm");
+      sh.appendRow([at, String(b.side || ""), name, String(b.attend || ""), Number(b.count) || 0, String(b.meal || "")]);
       return out({ ok: true });
     }
     if (b.action === "delete") {
