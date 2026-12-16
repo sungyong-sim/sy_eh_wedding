@@ -119,7 +119,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .rsvp .done{padding:28px 0;font-size:16px;text-align:center}
 
 /* 마음 전하실 곳: 주황 위 종이 카드 */
-.card{background:var(--cream) url("paper.jpg") center/cover;color:var(--ink);border-radius:4px;padding:34px 22px 26px;box-shadow:0 10px 30px rgba(60,20,0,.25);transform:rotate(-1.2deg);margin-top:8px}
+.card{background:var(--cream) url("paper.jpg") center/cover;color:var(--ink);border-radius:4px;padding:34px 22px 26px;box-shadow:0 8px 24px rgba(60,30,10,.16);transform:rotate(-1.2deg);margin-top:8px}
 .card > *{transform:rotate(1.2deg)}
 .card .note{font-size:13px;color:var(--mute);margin-bottom:18px}
 .acc details{border-top:1px solid var(--rule);text-align:left}
@@ -236,7 +236,7 @@ h2.script::after{content:"";display:block;width:84px;height:13px;margin:12px aut
   <ul id="gbList"></ul>
 </section>
 
-<section class="rsvp">
+<section class="rsvp block">
   <h2 class="script">Attendance</h2>
   <p class="mute" style="font-size:14px">원활한 예식 준비를 위해<br>참석 여부를 미리 전해주시면 감사하겠습니다.</p>
   <button class="pill fill" id="rsvpOpen" type="button" style="margin-top:28px">참석 의사 전달하기</button>
@@ -257,7 +257,7 @@ h2.script::after{content:"";display:block;width:84px;height:13px;margin:12px aut
   <button class="later" type="button" id="rsvpLater">나중에 할게요</button>
 </dialog>
 
-<section class="acc block">
+<section class="acc">
   <h2 class="script">With Heart</h2>
   <div class="card">
     <p class="note">참석이 어려우신 분들을 위해 기재했습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
