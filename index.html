@@ -16,6 +16,7 @@
 :root{color-scheme:light only;
   --bg:#e4e2dd;--paper:#f2eee9;--ink:#2b2723;--mute:#857d74;--rule:#d9d1c5;
   --accent:#dc4405;           /* 메인 포인트: PANTONE 1665 C (섹션 배경과 같은 색) */
+  --pop:#fe5000;              /* 달력 하트·D-day: PANTONE Orange 021 C */
   --block:#dc4405;            /* 주황 섹션 배경: PANTONE 1665 C */            /* 주황 블록 배경 (흰 글씨가 읽히도록 한 톤 진하게) */
   --cream:#fbf4ec;
   --script:"Italiana",serif;--body:"Pretendard",-apple-system,sans-serif;--latin:"Jost",sans-serif;--sans:"Jost",sans-serif}
@@ -70,13 +71,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .cal td{height:40px;width:42px;text-align:center}
 .cal .sun{color:var(--accent)}
 .cal td.day{position:relative;color:#fff;font-weight:600}
-.cal td.day svg{position:absolute;left:50%;top:50%;width:36px;height:36px;transform:translate(-50%,-52%);z-index:-1;color:var(--accent)}
+.cal td.day svg{position:absolute;left:50%;top:50%;width:36px;height:36px;transform:translate(-50%,-52%);z-index:-1;color:var(--pop)}
 .cal td.day span{position:relative}
 .cal tbody{position:relative;z-index:0}
 .when{margin-top:30px}
 .when b{display:block;font:300 20px/1.4 var(--latin);letter-spacing:.1em;margin-bottom:4px}
 .dday{margin-top:18px;font-size:14px}
-.dday b{color:var(--accent);font-weight:600}
+.dday b{color:var(--pop);font-weight:600}
 
 /* 참석 여부 */
 .modal{width:min(92vw,420px);max-height:90vh;overflow:auto;border:0;border-radius:18px;padding:40px 26px 28px;background:var(--paper) url("paper.jpg") center top/100% auto;color:var(--ink);box-shadow:0 20px 60px rgba(40,15,0,.35);text-align:center}
