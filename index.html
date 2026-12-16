@@ -404,6 +404,7 @@ rf.addEventListener("submit", async ev => {
   try {
     if (GAS_URL) { const r = await api(body); if (!r.ok) throw 0; }
     try { localStorage.setItem("rsvpDone", "1"); } catch {}
+    $("#rsvpLater").textContent = "닫기";
     rf.outerHTML = `<p class="done">${esc(body.name)}님, 소중한 마음 감사합니다.<br><span class="mute" style="font-size:14px">${no ? "마음만으로도 큰 축복입니다." : "4월 10일에 뵙겠습니다."}</span></p>`;
   } catch { toast("전달에 실패했습니다. 다시 시도해 주세요"); btn.disabled = false; }
 });
