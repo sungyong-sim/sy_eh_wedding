@@ -385,13 +385,12 @@ $("#gbForm").addEventListener("submit", async ev => {
   ev.preventDefault();
   const name = $("#gbName").value.trim(), msg = $("#gbMsg").value.trim(), pw = $("#gbPw").value;
   if (!name || !msg) return;
-  const btn = ev.target.querySelector(".submit"); btn.disabled = true;
-  try {
-    if (GAS_URL) { const r = await api({ action: "add", name, msg, pw }); if (!r.ok) throw 0; await load(); }
-    else { const d = new Date(); entries.unshift({ id: String(Date.now()), name, msg, date: `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}` }); render(); }
-    ev.target.reset(); toast("축하 메시지가 등록되었습니다");
-  } catch { toast("등록에 실패했습니다. 다시 시도해 주세요"); }
-  btn.disabled = false;
+  // 먼저 화면에 바로 보여주고, 저장은 뒤에서 진행
+  const d = new Date(), tmp = { id: "tmp" + Date.now(), name, msg, date: `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}` };
+  entries.unshift(tmp); render(); ev.target.reset(); toast("축하 메시지가 등록되었습니다");
+  if (!GAS_URL) return;
+  try { const r = await api({ action: "add", name, msg, pw }); if (!r.ok) throw 0; load(); }
+  catch { entries = entries.filter(x => x !== tmp); render(); $("#gbName").value = name; $("#gbMsg").value = msg; toast("등록에 실패했습니다. 다시 시도해 주세요"); }
 });
 $("#gbList").addEventListener("click", e => {
   if (!e.target.classList.contains("del")) return;
@@ -400,11 +399,13 @@ $("#gbList").addEventListener("click", e => {
 $("#gbList").addEventListener("submit", async e => {
   e.preventDefault();
   const li = e.target.closest("li"), id = li.dataset.id, pw = e.target.querySelector("input").value;
-  try {
-    if (GAS_URL) { const r = await api({ action: "delete", id, pw }); if (!r.ok) { toast("비밀번호가 맞지 않습니다"); return; } await load(); }
-    else { entries = entries.filter(x => x.id !== id); render(); }
-    toast("삭제되었습니다");
-  } catch { toast("삭제에 실패했습니다"); }
+  const idx = entries.findIndex(x => x.id === id), item = entries[idx];
+  // 먼저 화면에서 바로 지우고, 비밀번호 확인은 뒤에서 진행
+  entries = entries.filter(x => x.id !== id); render(); toast("삭제되었습니다");
+  if (!GAS_URL || id.startsWith("tmp")) return;
+  const undo = m => { if (item) { entries.splice(Math.max(idx, 0), 0, item); render(); } toast(m); };
+  try { const r = await api({ action: "delete", id, pw }); if (!r.ok) undo("비밀번호가 맞지 않아 삭제되지 않았습니다"); }
+  catch { undo("삭제에 실패했습니다"); }
 });
 
 // 갤러리 (사진 20장: gallery/01.jpg ~ gallery/20.jpg)
