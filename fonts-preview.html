@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <title>이름 폰트 비교</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200;300;400&family=Hahmlet:wght@200;300;400&family=Nanum+Myeongjo&family=Song+Myung&family=Gowun+Batang&family=Diphylleia&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200;300;400&family=Hahmlet:wght@200;300;400&family=Nanum+Myeongjo:wght@400;700;800&family=Song+Myung&family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@500;600&family=Noto+Serif+KR:wght@500;600&family=Diphylleia&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
 <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -19,11 +19,15 @@ h1{font-size:15px;font-weight:500;text-align:center;color:#857d74;margin:8px 0 2
 .label{font-size:13px;color:#857d74;margin:4px 0 18px}
 .n{display:block;font-size:32px;line-height:1.3}
 .amp{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:#857d74;margin:4px 0}
+@font-face{font-family:'CBNUJIKJI';src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2202@1.0/CBNUJIKJI.woff') format('woff');font-weight:normal;font-display:swap}
+h1.sub{margin-top:48px;color:#2b2723;font-size:16px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>두 분 이름 폰트 비교 (번호로 골라 주세요)</h1>
+<h1 class="sub">송명과 비슷한 느낌 (붓으로 쓴 듯한 클래식 명조)</h1>
+<div id="list2"></div>
+<h1 class="sub">처음 보여드린 후보</h1>
 <div id="list"></div>
 </div>
 <script>
@@ -43,6 +47,21 @@ const fonts = [
 ];
 document.getElementById("list").innerHTML = fonts.map(([label, fam, w, ls], i) =>
   `<div class="card"><div class="no">${String(i + 1).padStart(2, "0")}</div><div class="label">${label}</div>
+   <span class="n" style="font-family:'${fam}';font-weight:${w};letter-spacing:${ls}">심성용</span><span class="amp">&amp;</span>
+   <span class="n" style="font-family:'${fam}';font-weight:${w};letter-spacing:${ls}">김은현</span></div>`).join("");
+
+const fonts2 = [
+  ["A. 송명 (기준)", "Song Myung", 400, ".15em"],
+  ["B. 직지체 (충북대)", "CBNUJIKJI", 400, ".15em"],
+  ["C. 나눔명조 Bold", "Nanum Myeongjo", 700, ".12em"],
+  ["D. 나눔명조 ExtraBold", "Nanum Myeongjo", 800, ".1em"],
+  ["E. 함렛 Medium", "Hahmlet", 500, ".12em"],
+  ["F. Noto Serif KR Medium", "Noto Serif KR", 500, ".12em"],
+  ["G. 고운바탕 Bold", "Gowun Batang", 700, ".12em"],
+  ["H. 마루부리 Bold", "MaruBuri", 700, ".12em"],
+];
+document.getElementById("list2").innerHTML = fonts2.map(([label, fam, w, ls]) =>
+  `<div class="card"><div class="label" style="color:#2b2723">${label}</div>
    <span class="n" style="font-family:'${fam}';font-weight:${w};letter-spacing:${ls}">심성용</span><span class="amp">&amp;</span>
    <span class="n" style="font-family:'${fam}';font-weight:${w};letter-spacing:${ls}">김은현</span></div>`).join("");
 </script>
