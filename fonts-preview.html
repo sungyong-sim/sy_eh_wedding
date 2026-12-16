@@ -8,6 +8,7 @@
 <title>이름 폰트 비교</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200;300;400&family=Hahmlet:wght@200;300;400&family=Nanum+Myeongjo:wght@400;700;800&family=Song+Myung&family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@500;600&family=Noto+Serif+KR:wght@500;600&family=Diphylleia&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Great+Vibes&family=Alex+Brush&family=Allura&family=Parisienne&family=Italianno&family=Monsieur+La+Doulaise&family=Mrs+Saint+Delafield&family=Petit+Formal+Script&family=Corinthia&family=Ephesis&family=Sacramento&family=Tangerine:wght@400&family=Cormorant+Garamond:ital,wght@1,400&family=Playfair+Display:ital@1&family=Bodoni+Moda:ital@1&family=Italiana&family=Gilda+Display&display=swap">
 <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -20,11 +21,14 @@ h1{font-size:15px;font-weight:500;text-align:center;color:#857d74;margin:8px 0 2
 .n{display:block;font-size:32px;line-height:1.3}
 .amp{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:#857d74;margin:4px 0}
 @font-face{font-family:'CBNUJIKJI';src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2202@1.0/CBNUJIKJI.woff') format('woff');font-weight:normal;font-display:swap}
+.en{display:block;font-size:40px;line-height:1.25;color:#f3753a}.en.s{font-size:30px;color:#c9541f;margin-top:4px}
 h1.sub{margin-top:48px;color:#2b2723;font-size:16px}
 </style>
 </head>
 <body>
 <div class="wrap">
+<h1 class="sub">영문 제목 폰트 (번호로 골라 주세요)</h1>
+<div id="list3"></div>
 <h1 class="sub">송명과 비슷한 느낌 (붓으로 쓴 듯한 클래식 명조)</h1>
 <div id="list2"></div>
 <h1 class="sub">처음 보여드린 후보</h1>
@@ -50,6 +54,30 @@ document.getElementById("list").innerHTML = fonts.map(([label, fam, w, ls], i) =
    <span class="n" style="font-family:'${fam}';font-weight:${w};letter-spacing:${ls}">심성용</span><span class="amp">&amp;</span>
    <span class="n" style="font-family:'${fam}';font-weight:${w};letter-spacing:${ls}">김은현</span></div>`).join("");
 
+const en = [
+  ["1. Pinyon Script (지금)", "Pinyon Script", 400, "normal", 1],
+  ["2. Great Vibes", "Great Vibes", 400, "normal", 1],
+  ["3. Alex Brush", "Alex Brush", 400, "normal", 1],
+  ["4. Allura", "Allura", 400, "normal", 1],
+  ["5. Parisienne", "Parisienne", 400, "normal", 1],
+  ["6. Italianno", "Italianno", 400, "normal", 1.25],
+  ["7. Monsieur La Doulaise", "Monsieur La Doulaise", 400, "normal", 1.1],
+  ["8. Mrs Saint Delafield", "Mrs Saint Delafield", 400, "normal", 1.1],
+  ["9. Petit Formal Script", "Petit Formal Script", 400, "normal", .8],
+  ["10. Corinthia", "Corinthia", 400, "normal", 1.3],
+  ["11. Ephesis", "Ephesis", 400, "normal", 1.2],
+  ["12. Sacramento", "Sacramento", 400, "normal", 1.1],
+  ["13. Tangerine", "Tangerine", 400, "normal", 1.3],
+  ["14. Cormorant Garamond 이탤릭 (세리프)", "Cormorant Garamond", 400, "italic", 1],
+  ["15. Playfair Display 이탤릭 (세리프)", "Playfair Display", 400, "italic", .85],
+  ["16. Bodoni Moda 이탤릭 (세리프)", "Bodoni Moda", 400, "italic", .85],
+  ["17. Italiana (가는 세리프)", "Italiana", 400, "normal", .85],
+  ["18. Gilda Display (세리프)", "Gilda Display", 400, "normal", .85],
+];
+document.getElementById("list3").innerHTML = en.map(([label, fam, w, st, k]) =>
+  `<div class="card"><div class="label" style="color:#2b2723">${label}</div>
+   <span class="en" style="font-family:'${fam}';font-weight:${w};font-style:${st};font-size:${40*k}px">Sungyong &amp; Eunhyun</span>
+   <span class="en s" style="font-family:'${fam}';font-weight:${w};font-style:${st};font-size:${30*k}px">Invitation · Location · Thank you</span></div>`).join("");
 const fonts2 = [
   ["A. 송명 (기준)", "Song Myung", 400, ".15em"],
   ["B. 직지체 (충북대)", "CBNUJIKJI", 400, ".15em"],
