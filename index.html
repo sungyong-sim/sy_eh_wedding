@@ -152,7 +152,7 @@ h2.script::after{content:"";display:block;width:84px;height:13px;margin:12px aut
   <div class="maps">
     <a class="pill" href="https://map.naver.com/p/search/%EB%8D%94%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%86%A1%ED%8C%8C%EB%AC%B8%EC%A0%95" target="_blank" rel="noopener">네이버 지도</a>
     <a class="pill" href="https://map.kakao.com/link/search/%EB%8D%94%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%86%A1%ED%8C%8C%EB%AC%B8%EC%A0%95" target="_blank" rel="noopener">카카오맵</a>
-    <a class="pill" href="https://tmap.life/search?name=%EB%8D%94%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%86%A1%ED%8C%8C%EB%AC%B8%EC%A0%95" target="_blank" rel="noopener">티맵</a>
+    <a class="pill" id="tmap" href="tmap://search?name=%EB%8D%94%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%86%A1%ED%8C%8C%EB%AC%B8%EC%A0%95">티맵</a>
   </div>
   <div class="copyrow"><button class="pill fill" data-copy="서울 송파구 송파대로 155">주소 복사</button></div>
 </section>
@@ -235,6 +235,17 @@ $("#dday").innerHTML = diff > 0 ? `성용 ♥ 은현의 결혼식이 <b>${diff}�
 const copy = async (text, msg) => { try { await navigator.clipboard.writeText(text); toast(msg); } catch { toast(text); } };
 document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => copy(b.dataset.copy, "복사되었습니다")));
 $("#share").addEventListener("click", () => copy(location.href.split("#")[0], "링크가 복사되었습니다"));
+
+// 티맵: 웹 페이지가 없어 앱으로 바로 연결. 앱이 없으면 설치 페이지로
+$("#tmap").addEventListener("click", () => {
+  const t = setTimeout(() => {
+    if (document.hidden) return;
+    location.href = /iPhone|iPad|iPod/.test(navigator.userAgent)
+      ? "https://apps.apple.com/kr/app/id431589174"
+      : "https://play.google.com/store/apps/details?id=com.skt.tmap.ku";
+  }, 1500);
+  document.addEventListener("visibilitychange", () => clearTimeout(t), { once: true });
+});
 
 // 방명록 (Google Apps Script 연동, GAS_URL 비어 있으면 데모 모드)
 let entries = [];
