@@ -87,7 +87,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .modal{width:min(92vw,420px);max-height:90vh;overflow:auto;border:0;border-radius:18px;padding:40px 26px 28px;background:var(--paper) url("paper.jpg") center top/100% auto;color:var(--ink);box-shadow:0 20px 60px rgba(40,15,0,.35);text-align:center}
 .modal .later{margin-top:14px;border:0;background:none;font:inherit;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:36px}
 .modal::backdrop{background:rgba(30,18,10,.55)}
-.modal .script{margin-bottom:12px}
+.modal .script{margin-bottom:12px;outline:none}
+.modal .x:focus{outline:none}
 .modal .x{position:absolute;right:12px;top:10px;width:40px;height:40px;border:0;background:none;font:300 28px/1 var(--latin);color:var(--mute);cursor:pointer}
 .modal[open]{animation:pop .25s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(12px)}}
@@ -195,7 +196,7 @@ h2.script::after{content:"";display:block;width:84px;height:13px;margin:12px aut
 
 <dialog class="modal" id="rsvpDlg" aria-labelledby="rsvpTitle">
   <button class="x" type="button" id="rsvpClose" aria-label="닫기">×</button>
-  <h2 class="script" id="rsvpTitle">Attendance</h2>
+  <h2 class="script" id="rsvpTitle" tabindex="-1" autofocus>Attendance</h2>
   <div class="rsvp">
   <form id="rsvpForm">
       <div><div class="lab">구분</div><div class="seg"><label><input type="radio" name="side" value="신랑측" required><span>신랑측</span></label><label><input type="radio" name="side" value="신부측"><span>신부측</span></label></div></div>
