@@ -16,7 +16,7 @@
 :root{color-scheme:light only;
   --bg:#e4e2dd;--paper:#f2eee9;--ink:#2b2723;--mute:#857d74;--rule:#d9d1c5;
   --accent:#fe5000;           /* 메인 포인트: PANTONE Orange 021 C */
-  --block:#cc4100;            /* 주황 블록 배경 (흰 글씨가 읽히도록 한 톤 진하게) */
+  --block:#fe5000;            /* 주황 블록 배경 (흰 글씨가 읽히도록 한 톤 진하게) */
   --cream:#fbf4ec;
   --script:"Allura",cursive;--body:"Pretendard",-apple-system,sans-serif;--latin:"Jost",sans-serif;--sans:"Jost",sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -26,9 +26,9 @@ p{margin:0}
 section{padding:72px 32px;text-align:center;position:relative}
 .mute{color:var(--mute)}
 .script{font:400 34px/1.1 var(--script);color:var(--accent);margin:0 0 28px;letter-spacing:0}
-.block{background:var(--block);color:var(--cream)}
+.block{background:var(--block);color:#fff;font-weight:400}
 .block .script{color:var(--cream)}
-.block .mute{color:rgba(251,244,236,.78)}
+.block .mute{color:rgba(255,255,255,.9)}
 .pill{font:inherit;font-size:14px;min-height:44px;padding:0 24px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .pill.fill{background:var(--accent);border-color:var(--accent);color:#fff}
 .block .pill{border-color:rgba(251,244,236,.85);color:var(--cream)}
