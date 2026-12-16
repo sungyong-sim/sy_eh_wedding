@@ -76,9 +76,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .cal td{height:40px;width:42px;text-align:center}
 .cal .sun{color:var(--accent)}
 .cal td.day{position:relative;color:#fff;font-weight:600}
-.cal td.day svg{position:absolute;left:50%;top:50%;width:36px;height:36px;transform:translate(-50%,-52%);z-index:-1;color:var(--pop)}
-.cal td.day span{position:relative}
-.cal tbody{position:relative;z-index:0}
+.cal td.day svg{position:absolute;left:50%;top:50%;width:36px;height:36px;transform:translate(-50%,-52%);z-index:0;color:var(--pop);pointer-events:none}
+.cal td.day span{position:relative;z-index:1}
 .when{margin-top:30px}
 .when b{display:block;font:300 20px/1.4 var(--latin);letter-spacing:.1em;margin-bottom:4px}
 .dday{margin-top:18px;font-size:14px}
