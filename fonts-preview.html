@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex">
+<title>이름 폰트 비교</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200;300;400&family=Hahmlet:wght@200;300;400&family=Nanum+Myeongjo&family=Song+Myung&family=Gowun+Batang&family=Diphylleia&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
+<link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+body{margin:0;background:#e4e2dd;color:#2b2723;font-family:"Pretendard",sans-serif}
+.wrap{max-width:480px;margin:0 auto;background:#f2eee9 url("paper.jpg") center top/100% auto repeat-y;padding:24px 20px 60px}
+h1{font-size:15px;font-weight:500;text-align:center;color:#857d74;margin:8px 0 20px}
+.card{border-bottom:1px solid #dcd6cc;padding:28px 0 24px;text-align:center}
+.no{font-size:12px;color:#f3753a;letter-spacing:.1em}
+.label{font-size:13px;color:#857d74;margin:4px 0 18px}
+.n{display:block;font-size:32px;line-height:1.3}
+.amp{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:#857d74;margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>두 분 이름 폰트 비교 (번호로 골라 주세요)</h1>
+<div id="list"></div>
+</div>
+<script>
+const fonts = [
+  ["마루부리 Light", "MaruBuri", 300, ".2em"],
+  ["마루부리 Regular", "MaruBuri", 400, ".15em"],
+  ["Noto Serif KR ExtraLight", "Noto Serif KR", 200, ".2em"],
+  ["Noto Serif KR Light", "Noto Serif KR", 300, ".15em"],
+  ["함렛 ExtraLight", "Hahmlet", 200, ".2em"],
+  ["함렛 Light", "Hahmlet", 300, ".15em"],
+  ["나눔명조", "Nanum Myeongjo", 400, ".15em"],
+  ["송명", "Song Myung", 400, ".15em"],
+  ["디필레이아", "Diphylleia", 400, ".12em"],
+  ["고운바탕 (지금 본문 글꼴)", "Gowun Batang", 400, ".15em"],
+  ["프리텐다드 ExtraLight (모던)", "Pretendard", 200, ".3em"],
+  ["프리텐다드 Light (모던)", "Pretendard", 300, ".25em"],
+];
+document.getElementById("list").innerHTML = fonts.map(([label, fam, w, ls], i) =>
+  `<div class="card"><div class="no">${String(i + 1).padStart(2, "0")}</div><div class="label">${label}</div>
+   <span class="n" style="font-family:'${fam}';font-weight:${w};letter-spacing:${ls}">심성용</span><span class="amp">&amp;</span>
+   <span class="n" style="font-family:'${fam}';font-weight:${w};letter-spacing:${ls}">김은현</span></div>`).join("");
+</script>
+</body>
+</html>
