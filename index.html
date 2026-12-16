@@ -9,187 +9,207 @@
 <meta property="og:description" content="2027년 4월 10일 토요일 오후 1시 30분, 더컨벤션 송파문정">
 <meta property="og:image" content="main.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Pinyon+Script&family=Cormorant+Garamond:wght@500&display=swap">
 <style>
-@font-face{font-family:"GangwonEduAll";src:url("fonts/GangwonEduAll-Bold.woff") format("woff");font-weight:100 900;font-display:swap}
-/* VOICE 격식 있고 단정한 / IDEA 활판 인쇄 청첩장 카드 / PICTURE 메인 사진, 가는 테두리 액자
-   COLOUR 회백 바탕, 짙은 먹갈색 글자, 강조는 겨울 소나무 녹색 / TYPE Gowun Batang + Cormorant 이탤릭 / LAYOUT 480px 모바일 한 단 */
-:root{color-scheme:light only;--bg:light-dark(#e4e2dd,#0e100f);--paper:light-dark(#fbfaf7,#171a18);--ink:light-dark(#2b2723,#e8e4dc);--mute:light-dark(#857d74,#a39c92);--rule:light-dark(#dcd6cc,#2f3430);--tint:light-dark(#f3f1ec,#1d211f);--accent:light-dark(#f3753a,#f58a55);--onaccent:light-dark(#fbfaf7,#111);--sun:#a5483f;--r:0px;--body:"Gowun Batang",serif;--head:"GangwonEduAll","Gowun Batang",serif;--h2w:400;--h3w:700;--nw:400;--nls:.12em}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-.hero{padding:20px 20px 0!important}.hero img{border:1px solid var(--rule);padding:8px;background:var(--paper)}
-h2{font-family:"Cormorant Garamond",serif!important;font-style:italic;font-size:20px!important;letter-spacing:.04em!important;color:var(--accent)!important}
-.names .amp{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px!important}
+/* 종이 + 주황 블록이 번갈아 나오는 구성. 제목은 영문 필기체, 본문은 고운바탕 */
+:root{color-scheme:light only;
+  --bg:#e4e2dd;--paper:#f2eee9;--ink:#2b2723;--mute:#857d74;--rule:#d9d1c5;
+  --accent:#f3753a;           /* 메인 포인트 주황 */
+  --block:#c9541f;            /* 주황 블록 배경 (흰 글씨가 읽히도록 한 톤 진하게) */
+  --cream:#fbf4ec;
+  --script:"Pinyon Script",cursive;--body:"Gowun Batang",serif;--latin:"Cormorant Garamond",serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
-.wrap{max-width:480px;margin:0 auto;background:var(--paper)}
-section{padding:64px 28px;text-align:center}
-h2{font:var(--h2w) 13px/1 var(--head);letter-spacing:.2em;color:var(--mute);margin:0 0 8px}
-h3{font:var(--h3w) 24px/1.3 var(--head);margin:0 0 28px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.85 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:480px;margin:0 auto;background:var(--paper) url("paper.jpg") center top/100% auto repeat-y;box-shadow:0 0 40px rgba(0,0,0,.08)}
 p{margin:0}
+section{padding:72px 32px;text-align:center;position:relative}
 .mute{color:var(--mute)}
-.line{width:1px;height:40px;background:var(--rule);margin:0 auto 28px}
-button,.btn{font:inherit;font-size:14px;min-height:44px;padding:0 18px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:var(--r);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.script{font:400 44px/1.1 var(--script);color:var(--accent);margin:0 0 28px;letter-spacing:0}
+.block{background:var(--block);color:var(--cream)}
+.block .script{color:var(--cream)}
+.block .mute{color:rgba(251,244,236,.78)}
+.pill{font:inherit;font-size:14px;min-height:44px;padding:0 24px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.pill.fill{background:var(--accent);border-color:var(--accent);color:#fff}
+.block .pill{border-color:rgba(251,244,236,.85);color:var(--cream)}
+.block .pill.fill{background:var(--cream);border-color:var(--cream);color:var(--block)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.block button:focus-visible,.block a:focus-visible{outline-color:var(--cream)}
+/* 손으로 그은 듯한 곡선 구분선 */
+.squiggle{display:block;width:120px;height:18px;margin:0 auto 28px;color:var(--accent)}
+.block .squiggle{color:var(--cream)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 메인 */
+.hero{position:relative;color:#fff;text-align:center}
+.hero img{display:block;width:100%;aspect-ratio:3/4.4;object-fit:cover;object-position:50% 0;filter:saturate(.92)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,0) 38%,rgba(0,0,0,0) 70%,rgba(0,0,0,.35) 100%);pointer-events:none}
+.hero .top{position:absolute;left:0;right:0;top:34px;z-index:1}
+.hero .std{font:500 12px/1 var(--latin);letter-spacing:.32em}
+.hero .who{font:400 40px/1.15 var(--script);margin:14px 16px 6px;text-wrap:balance;text-shadow:0 1px 12px rgba(0,0,0,.25)}
+.hero .date{font:500 15px/1 var(--latin);letter-spacing:.18em}
+
+/* 초대 */
+.names{font-size:15px;line-height:2.1;margin-top:36px}
+.names b{font-size:17px;font-weight:700}
+.msg{line-height:2.15}
+
+/* 오시는 길 */
+.venue{font-size:18px;font-weight:700;margin-bottom:6px}
+.maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:28px}
+.maps .pill{padding:0 6px;font-size:13px}
+.copyrow{margin-top:12px}
+
+/* 달력 */
+.cal table{margin:0 auto;border-collapse:collapse;font:500 15px/1 var(--latin)}
+.cal thead th{font:400 12px/1 var(--body);color:var(--mute);padding:0 0 14px;width:42px}
+.cal .monthrule{width:200px;height:1px;background:var(--rule);margin:-14px auto 22px}
+.cal td{height:40px;width:42px;text-align:center}
+.cal .sun{color:var(--accent)}
+.cal td.day{position:relative;color:#fff;font-weight:600}
+.cal td.day svg{position:absolute;left:50%;top:50%;width:36px;height:36px;transform:translate(-50%,-52%);z-index:-1;color:var(--accent)}
+.cal td.day span{position:relative}
+.cal tbody{position:relative;z-index:0}
+.when{margin-top:30px}
+.when b{display:block;font:500 22px/1.4 var(--latin);letter-spacing:.06em;margin-bottom:4px}
+.dday{margin-top:18px;font-size:14px}
+.dday b{color:var(--accent);font-weight:700}
+
+/* 참석 여부 */
+.rsvp form{display:grid;gap:16px;text-align:left;margin-top:8px}
+.rsvp .lab{font-size:13px;color:var(--mute);margin-bottom:6px}
+.seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:14px;cursor:pointer;border:1px solid var(--rule);border-radius:999px;background:rgba(255,255,255,.5)}
+.seg input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.txt{font:inherit;font-size:16px;width:100%;padding:12px 16px;border:1px solid var(--rule);border-radius:12px;background:rgba(255,255,255,.55);color:var(--ink)}
+.rsvp .pill.fill{margin-top:6px;width:100%}
+.rsvp .done{padding:28px 0;font-size:16px;text-align:center}
+
+/* 마음 전하실 곳: 주황 위 종이 카드 */
+.card{background:var(--cream) url("paper.jpg") center/cover;color:var(--ink);border-radius:4px;padding:34px 22px 26px;box-shadow:0 10px 30px rgba(60,20,0,.25);transform:rotate(-1.2deg);margin-top:8px}
+.card > *{transform:rotate(1.2deg)}
+.card .note{font-size:13px;color:var(--mute);margin-bottom:18px}
+.acc details{border-top:1px solid var(--rule);text-align:left}
+.acc details:last-child{border-bottom:1px solid var(--rule)}
+.acc summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 4px;cursor:pointer;list-style:none;font-weight:700;font-size:15px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";color:var(--accent);font:400 22px/1 var(--latin)}
+.acc details[open] summary::after{content:"−"}
+.acc .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 16px;font-size:14px}
+.acc .row span{white-space:nowrap}
+.acc .row .pill{min-height:36px;padding:0 16px;font-size:13px}
+
+/* 방명록 */
+.gb form{display:grid;gap:8px;text-align:left;margin-bottom:28px}
+.gb .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.gb textarea{min-height:100px;resize:vertical}
+.gb .pill.fill{width:100%;margin-top:4px}
+.gb ul{list-style:none;margin:0;padding:0;text-align:left;display:grid;gap:10px}
+.gb li{border:1px solid var(--rule);border-radius:12px;padding:16px 18px;background:rgba(255,255,255,.55)}
+.gb li .who{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:6px}
+.gb li .who b{color:var(--ink);font-weight:700}
+.gb li p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.gb .del{min-height:0;padding:0 0 0 8px;border:0;background:none;font:inherit;font-size:12px;color:var(--mute);cursor:pointer}
+.gb .delf{display:flex;gap:6px;margin-top:10px}.gb .delf input{padding:8px 10px}
+.gb .delf button{font:inherit;font-size:13px;border:1px solid var(--accent);border-radius:999px;background:none;color:var(--ink);padding:0 14px;cursor:pointer}
+
+/* 마무리 */
+.foot{padding:80px 32px 88px}
+.foot .script{font-size:50px;margin-bottom:16px}
+.foot .from{font-size:14px;margin-bottom:30px}
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+h2.script::after{content:"";display:block;width:84px;height:13px;margin:12px auto 0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18'%3E%3Cpath d='M2 9c12-10 22-10 30 0s18 10 28 0 20-10 28 0 18 10 30 0' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18'%3E%3Cpath d='M2 9c12-10 22-10 30 0s18 10 28 0 20-10 28 0 18 10 30 0' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.8}
+.cal h2.script::after{display:none}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<style>
-.hero{position:relative;padding:0}
-.hero img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 0}
-.names{padding:40px 28px 8px;text-align:center}
-.names .n{font:var(--nw) 34px/1.2 var(--head);letter-spacing:var(--nls)}
-.names .amp{display:block;font-size:18px;color:var(--mute);margin:6px 0}
-.when{padding:8px 28px 56px;text-align:center;color:var(--mute);font-size:15px}
-</style>
-<header class="hero"><img src="main.jpg" alt="성용과 은현의 웨딩 사진"></header>
-<div class="names"><span class="n">심성용</span><span class="amp">&amp;</span><span class="n">김은현</span></div>
-<div class="when">2027년 4월 10일 토요일 오후 1시 30분<br>더컨벤션 송파문정 12층 그랜드볼룸</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sq" viewBox="0 0 120 18"><path d="M2 9c12-10 22-10 30 0s18 10 28 0 20-10 28 0 18 10 30 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></symbol></svg>
 
-<style>
-.invite{border-top:1px solid var(--rule)}
-.invite .msg{font-size:16px;line-height:2.1}
-.parents{margin-top:36px;font-size:15px;line-height:2}
-.parents b{font-weight:600}
-</style>
+<header class="hero">
+  <img src="main.jpg" alt="성용과 은현의 웨딩 사진">
+  <div class="top">
+    <div class="std">SAVE THE DATE</div>
+    <div class="who">Sungyong &amp; Eunhyun</div>
+    <div class="date">2027. 04. 10</div>
+  </div>
+</header>
+
 <section class="invite">
-  <h2>INVITATION</h2>
-  <h3>소중한 분들을 초대합니다</h3>
+  <h2 class="script">Invitation</h2>
   <p class="msg">2025년 봄, 소개팅으로 처음 만나<br>서로의 계절이 되어 준 두 사람이<br>이제 평생을 함께 걸어가려 합니다.<br><br>귀한 걸음 하시어<br>저희의 시작을 축복해 주세요.</p>
-  <p class="parents">심규락 · 김수정<span class="mute">의 아들</span> <b>성용</b><br>김종화 · 김옥정<span class="mute">의 딸</span> <b>은현</b></p>
+  <p class="names">심규락 · 김수정<span class="mute">의 아들</span> <b>성용</b><br>김종화 · 김옥정<span class="mute">의 딸</span> <b>은현</b></p>
 </section>
 
-<style>
-.cal{background:var(--tint)}
-.cal table{margin:0 auto;border-collapse:collapse;font-size:14px}
-.cal th{font-weight:500;color:var(--mute);padding:6px 0;width:40px}
-.cal td{height:40px;width:40px;text-align:center}
-.cal td.sun,.cal th.sun{color:var(--sun)}
-.cal td.day span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--onaccent);font-weight:600}
-.dday{margin-top:28px;font-size:15px}
-.dday b{color:var(--accent);font-weight:700}
-</style>
+<section class="loc block">
+  <h2 class="script">Location</h2>
+  <p class="venue">더컨벤션 송파문정</p>
+  <p>서울 송파구 송파대로 155 NH송파농협<br><span class="mute">12층 그랜드볼룸</span></p>
+  <div class="maps">
+    <a class="pill" href="https://map.naver.com/p/search/%EB%8D%94%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%86%A1%ED%8C%8C%EB%AC%B8%EC%A0%95" target="_blank" rel="noopener">네이버 지도</a>
+    <a class="pill" href="https://map.kakao.com/link/search/%EB%8D%94%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%86%A1%ED%8C%8C%EB%AC%B8%EC%A0%95" target="_blank" rel="noopener">카카오맵</a>
+    <a class="pill" href="https://tmap.life/search?name=%EB%8D%94%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%86%A1%ED%8C%8C%EB%AC%B8%EC%A0%95" target="_blank" rel="noopener">티맵</a>
+  </div>
+  <div class="copyrow"><button class="pill fill" data-copy="서울 송파구 송파대로 155">주소 복사</button></div>
+</section>
+
 <section class="cal">
-  <h2>CALENDAR</h2>
-  <h3>2027. 04. 10 (토) 오후 1:30</h3>
+  <h2 class="script">April</h2>
+  <div class="monthrule"></div>
   <table aria-label="2027년 4월 달력"><thead><tr><th class="sun">일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr></thead><tbody id="calBody"></tbody></table>
+  <p class="when"><b>2027. 04. 10 SAT 1:30 PM</b><span class="mute">토요일 오후 1시 30분</span></p>
   <p class="dday" id="dday"></p>
 </section>
 
-<style>
-.loc .addr{font-size:15px;margin-bottom:24px}
-.maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
-.maps .btn{font-size:13px;padding:0 6px}
-.copyrow{margin-top:12px}
-</style>
-<section class="loc">
-  <h2>LOCATION</h2>
-  <h3>더컨벤션 송파문정</h3>
-  <p class="addr">서울 송파구 송파대로 155 NH송파농협<br><span class="mute">12층 그랜드볼룸</span></p>
-  <div class="maps">
-    <a class="btn" href="https://map.naver.com/p/search/%EB%8D%94%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%86%A1%ED%8C%8C%EB%AC%B8%EC%A0%95" target="_blank" rel="noopener">네이버 지도</a>
-    <a class="btn" href="https://map.kakao.com/link/search/%EB%8D%94%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%86%A1%ED%8C%8C%EB%AC%B8%EC%A0%95" target="_blank" rel="noopener">카카오맵</a>
-    <a class="btn" href="https://tmap.life/search?name=%EB%8D%94%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%86%A1%ED%8C%8C%EB%AC%B8%EC%A0%95" target="_blank" rel="noopener">티맵</a>
-  </div>
-  <div class="copyrow"><button data-copy="서울 송파구 송파대로 155">주소 복사</button></div>
-</section>
-
-<style>
-.rsvp form{display:grid;gap:14px;text-align:left}
-.rsvp .lab{font-size:13px;color:var(--mute);margin-bottom:6px}
-.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
-.seg label{position:relative}
-.seg input{position:absolute;opacity:0}
-.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:14px;cursor:pointer;border-left:1px solid var(--rule)}
-.seg label:first-child span{border-left:0}
-.seg input:checked+span{background:var(--accent);color:var(--onaccent)}
-.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:-3px}
-.rsvp .txt{font:inherit;font-size:16px;width:100%;padding:12px 14px;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);color:var(--ink)}
-.rsvp .submit{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
-.rsvp .done{padding:28px 0;font-size:16px}
-</style>
 <section class="rsvp">
-  <h2>RSVP</h2>
-  <h3>참석 여부를 알려주세요</h3>
-  <p class="mute" style="font-size:14px;margin-bottom:24px">원활한 예식 준비를 위해<br>참석 여부를 미리 전해주시면 감사하겠습니다.</p>
+  <h2 class="script">Attendance</h2>
+  <p class="mute" style="font-size:14px">원활한 예식 준비를 위해<br>참석 여부를 미리 전해주시면 감사하겠습니다.</p>
   <form id="rsvpForm">
     <div><div class="lab">구분</div><div class="seg"><label><input type="radio" name="side" value="신랑측" required><span>신랑측</span></label><label><input type="radio" name="side" value="신부측"><span>신부측</span></label></div></div>
     <div><div class="lab">참석 여부</div><div class="seg"><label><input type="radio" name="attend" value="참석" required><span>참석</span></label><label><input type="radio" name="attend" value="불참"><span>불참</span></label></div></div>
     <div><div class="lab">성함</div><input class="txt" name="name" maxlength="20" required placeholder="이름" aria-label="성함"></div>
     <div class="ifgo"><div class="lab">참석 인원 (본인 포함)</div><input class="txt" name="count" type="number" min="1" max="20" value="1" inputmode="numeric" aria-label="참석 인원"></div>
-    <button class="submit" type="submit">참석 여부 전달하기</button>
+    <button class="pill fill submit" type="submit">참석 여부 전달하기</button>
   </form>
 </section>
 
-<style>
-.acc{background:var(--tint)}
-.acc details{border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);margin-top:10px;text-align:left}
-.acc summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;cursor:pointer;list-style:none;font-weight:500}
-.acc summary::-webkit-details-marker{display:none}
-.acc summary::after{content:"＋";color:var(--mute)}
-.acc details[open] summary::after{content:"－"}
-.acc .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-top:1px solid var(--rule);font-size:14px}
-.acc .row span{white-space:nowrap}
-</style>
-<section class="acc">
-  <h2>ACCOUNT</h2>
-  <h3>마음 전하실 곳</h3>
-  <p class="mute" style="font-size:14px;margin-bottom:18px">참석이 어려우신 분들을 위해 기재했습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
-  <details><summary>신랑측 계좌번호</summary>
-    <div class="row"><span>110 000 0000000<br><span class="mute">예금주 심성용</span></span><button data-copy="110000000000">복사</button></div>
-  </details>
-  <details><summary>신부측 계좌번호</summary>
-    <div class="row"><span>110 000 0000000<br><span class="mute">예금주 김은현</span></span><button data-copy="110000000000">복사</button></div>
-  </details>
+<section class="acc block">
+  <h2 class="script">With Heart</h2>
+  <div class="card">
+    <p class="note">참석이 어려우신 분들을 위해 기재했습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
+    <details><summary>신랑측 계좌번호</summary>
+      <div class="row"><span>110 000 0000000<br><span class="mute">예금주 심성용</span></span><button class="pill" data-copy="110000000000">복사</button></div>
+    </details>
+    <details><summary>신부측 계좌번호</summary>
+      <div class="row"><span>110 000 0000000<br><span class="mute">예금주 김은현</span></span><button class="pill" data-copy="110000000000">복사</button></div>
+    </details>
+  </div>
 </section>
 
-<style>
-.gb form{display:grid;gap:8px;text-align:left;margin-bottom:24px}
-.gb .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-.gb input,.gb textarea{font:inherit;font-size:16px;width:100%;padding:12px 14px;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);color:var(--ink)}
-.gb textarea{min-height:96px;resize:vertical}
-.gb .submit{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
-.gb ul{list-style:none;margin:0;padding:0;text-align:left;display:grid;gap:10px}
-.gb li{border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px;background:var(--paper)}
-.gb li .who{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:6px}
-.gb li .who b{color:var(--ink);font-weight:600}
-.gb li p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
-.gb .del{min-height:0;padding:0 0 0 8px;border:0;background:none;font-size:12px;color:var(--mute)}
-.gb .delf{display:flex;gap:6px;margin-top:10px}.gb .delf input{padding:8px 10px}
-.gb .note{font-size:12px;color:var(--mute);margin-top:12px}
-</style>
 <section class="gb">
-  <h2>GUESTBOOK</h2>
-  <h3>축하 한마디 남겨주세요</h3>
+  <h2 class="script">Wishes</h2>
+  <p class="mute" style="font-size:14px;margin-bottom:24px">두 사람에게 축하 한마디 남겨주세요</p>
   <form id="gbForm">
-    <div class="two"><input id="gbName" maxlength="20" placeholder="이름" required aria-label="이름"><input id="gbPw" type="password" maxlength="20" placeholder="비밀번호 (삭제용)" aria-label="비밀번호"></div>
-    <textarea id="gbMsg" maxlength="300" placeholder="두 사람에게 축하 메시지를 남겨주세요" required aria-label="메시지"></textarea>
-    <button class="submit" type="submit">남기기</button>
+    <div class="two"><input class="txt" id="gbName" maxlength="20" placeholder="이름" required aria-label="이름"><input class="txt" id="gbPw" type="password" maxlength="20" placeholder="비밀번호 (삭제용)" aria-label="비밀번호"></div>
+    <textarea class="txt" id="gbMsg" maxlength="300" placeholder="축하 메시지를 남겨주세요" required aria-label="메시지"></textarea>
+    <button class="pill fill submit" type="submit">남기기</button>
   </form>
   <ul id="gbList"></ul>
-  </section>
+</section>
 
-<style>
-.foot{padding:48px 28px 64px;border-top:1px solid var(--rule)}
-.foot .thanks{font:var(--nw) 18px/1.6 var(--head);margin-bottom:24px}
-.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-</style>
-<footer class="foot" style="text-align:center">
-  <p class="thanks">함께해 주셔서 감사합니다<br><span class="mute" style="font-size:15px">성용 · 은현 올림</span></p>
-  <button id="share">청첩장 링크 복사</button>
+<footer class="foot block" style="text-align:center">
+  <svg class="squiggle" aria-hidden="true"><use href="#sq"/></svg>
+  <p class="script">Thank you</p>
+  <p class="from">함께해 주셔서 감사합니다<br><span class="mute">성용 · 은현 올림</span></p>
+  <button class="pill" id="share">청첩장 링크 복사</button>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 
 </div>
-<style>
-/* 종이 질감 배경 (다크 모드 없이 항상 동일) */
-.wrap{background:#f2eee9 url("paper.jpg") center top/100% auto repeat-y}
-.cal,.acc{background:rgba(110,90,70,.045)}
-.wrap button,.wrap .btn,.acc details,.gb li,.gb input,.gb textarea,.rsvp .txt,.hero img{background-color:rgba(255,255,255,.55)}
-</style>
 <script>
 {
 // 실제 방명록 연동 시 Google Apps Script 웹앱 URL 입력 (외부 호스팅에서만 동작)
@@ -198,13 +218,14 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast = t => { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1600); };
 
-// 달력
+// 달력 (예식일은 하트)
+const HEART = `<svg viewBox="0 0 32 30" aria-hidden="true"><path fill="currentColor" d="M16 29S2 20.2 2 10.4C2 5.7 5.6 2 10 2c2.6 0 4.8 1.3 6 3.3C17.2 3.3 19.4 2 22 2c4.4 0 8 3.7 8 8.4C30 20.2 16 29 16 29z"/></svg>`;
 const first = new Date(2027, 3, 1).getDay(), last = 30;
 let cells = Array(first).fill(""), rows = "";
 for (let d = 1; d <= last; d++) cells.push(d);
 while (cells.length % 7) cells.push("");
 for (let i = 0; i < cells.length; i += 7)
-  rows += "<tr>" + cells.slice(i, i + 7).map((d, j) => `<td class="${j === 0 ? "sun" : ""} ${d === 10 ? "day" : ""}">${d === 10 ? "<span>10</span>" : d}</td>`).join("") + "</tr>";
+  rows += "<tr>" + cells.slice(i, i + 7).map((d, j) => `<td class="${j === 0 ? "sun" : ""} ${d === 10 ? "day" : ""}">${d === 10 ? HEART + "<span>10</span>" : d}</td>`).join("") + "</tr>";
 $("#calBody").innerHTML = rows;
 const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 const diff = Math.round((new Date(2027, 3, 10) - today) / 864e5);
