@@ -134,7 +134,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 /* 마음 전하실 곳: 주황 위 종이 카드 */
 .card{background:#fff;color:var(--ink);border-radius:4px;padding:34px 22px 26px;box-shadow:0 8px 24px rgba(60,30,10,.16);transform:rotate(-1.2deg);margin-top:8px}
 .card > *{transform:rotate(1.2deg)}
-.card .note{font-size:13px;color:var(--mute);margin-bottom:18px}
+.card .note{font-size:13px;word-break:keep-all;color:var(--mute);margin-bottom:18px}
 .acc details{border-top:1px solid var(--rule);text-align:left}
 .acc details:last-child{border-bottom:1px solid var(--rule)}
 .acc summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 4px;cursor:pointer;list-style:none;font-weight:500;font-size:15px}
@@ -306,7 +306,7 @@ h2.script::after{content:"";display:block;width:84px;height:13px;margin:12px aut
 <section class="acc">
   <h2 class="script">With Heart</h2>
   <div class="card">
-    <p class="note">보내주신 마음,<br>두 사람이 함께 잘 살아가는 모습으로 보답하겠습니다.</p>
+    <p class="note">보내주신 마음,<br>두 사람이 함께 잘 살아가는 모습으로<br>보답하겠습니다.</p>
     <details><summary>신랑측 계좌번호</summary>
       <div class="row"><span>110 000 0000000<br><span class="mute">예금주 심성용</span></span><button class="pill" data-copy="110000000000">복사</button></div>
     </details>
