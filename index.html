@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>성용 ♥ 은현 결혼합니다</title>
 <meta property="og:title" content="성용 ♥ 은현 결혼합니다">
@@ -13,7 +14,7 @@
 @font-face{font-family:"GangwonEduAll";src:url("fonts/GangwonEduAll-Bold.woff") format("woff");font-weight:100 900;font-display:swap}
 /* VOICE 격식 있고 단정한 / IDEA 활판 인쇄 청첩장 카드 / PICTURE 메인 사진, 가는 테두리 액자
    COLOUR 회백 바탕, 짙은 먹갈색 글자, 강조는 겨울 소나무 녹색 / TYPE Gowun Batang + Cormorant 이탤릭 / LAYOUT 480px 모바일 한 단 */
-:root{color-scheme:light dark;--bg:light-dark(#e4e2dd,#0e100f);--paper:light-dark(#fbfaf7,#171a18);--ink:light-dark(#2b2723,#e8e4dc);--mute:light-dark(#857d74,#a39c92);--rule:light-dark(#dcd6cc,#2f3430);--tint:light-dark(#f3f1ec,#1d211f);--accent:light-dark(#f3753a,#f58a55);--onaccent:light-dark(#fbfaf7,#111);--sun:#a5483f;--r:0px;--body:"Gowun Batang",serif;--head:"GangwonEduAll","Gowun Batang",serif;--h2w:400;--h3w:700;--nw:400;--nls:.12em}
+:root{color-scheme:light only;--bg:light-dark(#e4e2dd,#0e100f);--paper:light-dark(#fbfaf7,#171a18);--ink:light-dark(#2b2723,#e8e4dc);--mute:light-dark(#857d74,#a39c92);--rule:light-dark(#dcd6cc,#2f3430);--tint:light-dark(#f3f1ec,#1d211f);--accent:light-dark(#f3753a,#f58a55);--onaccent:light-dark(#fbfaf7,#111);--sun:#a5483f;--r:0px;--body:"Gowun Batang",serif;--head:"GangwonEduAll","Gowun Batang",serif;--h2w:400;--h3w:700;--nw:400;--nls:.12em}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 .hero{padding:20px 20px 0!important}.hero img{border:1px solid var(--rule);padding:8px;background:var(--paper)}
 h2{font-family:"Cormorant Garamond",serif!important;font-style:italic;font-size:20px!important;letter-spacing:.04em!important;color:var(--accent)!important}
@@ -184,12 +185,10 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visib
 
 </div>
 <style>
-/* 종이 질감 배경 (라이트 모드) */
-@media (prefers-color-scheme:light){
+/* 종이 질감 배경 (다크 모드 없이 항상 동일) */
 .wrap{background:#f2eee9 url("paper.jpg") center top/100% auto repeat-y}
 .cal,.acc{background:rgba(110,90,70,.045)}
 .wrap button,.wrap .btn,.acc details,.gb li,.gb input,.gb textarea,.rsvp .txt,.hero img{background-color:rgba(255,255,255,.55)}
-}
 </style>
 <script>
 {
