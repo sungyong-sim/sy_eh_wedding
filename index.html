@@ -92,6 +92,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .modal .x{position:absolute;right:12px;top:10px;width:40px;height:40px;border:0;background:none;font:300 28px/1 var(--latin);color:var(--mute);cursor:pointer}
 .modal[open]{animation:pop .25s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(12px)}}
+/* 갤러리: gallery/01.jpg ~ 20.jpg 를 넣으면 자동으로 채워짐 */
+.gal .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.gal .grid li{aspect-ratio:1;overflow:hidden;background:rgba(251,244,236,.16);position:relative}
+.gal .grid li.hide{display:none}
+.gal .grid button{all:unset;display:block;width:100%;height:100%;cursor:pointer}
+.gal .grid img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .grid .ph{position:absolute;inset:0;display:grid;place-items:center;font:300 13px/1 var(--latin);color:rgba(251,244,236,.7);border:1px dashed rgba(251,244,236,.45)}
+.lb{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(20,12,6,.94);color:#fff}
+.lb[open]{display:grid;place-items:center}
+.lb img{max-width:100%;max-height:84vh;object-fit:contain}
+.lb::backdrop{background:transparent}
+.lbx{position:absolute;right:10px;top:10px;width:48px;height:48px;border:0;background:none;color:#fff;font:300 34px/1 var(--latin);cursor:pointer;outline:none}
+.lbn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:72px;border:0;background:none;color:#fff;font:300 44px/1 var(--latin);cursor:pointer;opacity:.85}
+.lbn.prev{left:0}.lbn.next{right:0}
+.lbc{position:absolute;bottom:24px;left:0;right:0;text-align:center;font:300 13px/1 var(--latin);letter-spacing:.15em;opacity:.8}
 .rsvp form{display:grid;gap:16px;text-align:left;margin-top:8px}
 .rsvp .lab{font-size:13px;color:var(--mute);margin-bottom:6px}
 .seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
@@ -187,6 +202,20 @@ h2.script::after{content:"";display:block;width:84px;height:13px;margin:12px aut
   <p class="when"><b>2027. 04. 10 SAT 1:30 PM</b><span class="mute">토요일 오후 1시 30분</span></p>
   <p class="dday" id="dday"></p>
 </section>
+
+<section class="gal block">
+  <h2 class="script">Gallery</h2>
+  <ul class="grid" id="galGrid"></ul>
+  <button class="pill" id="galMore" type="button" style="margin-top:24px">사진 더보기</button>
+</section>
+
+<dialog class="lb" id="lb" aria-label="사진 크게 보기">
+  <button class="lbx" type="button" id="lbClose" aria-label="닫기">×</button>
+  <button class="lbn prev" type="button" id="lbPrev" aria-label="이전 사진">‹</button>
+  <img id="lbImg" alt="">
+  <button class="lbn next" type="button" id="lbNext" aria-label="다음 사진">›</button>
+  <p class="lbc" id="lbCount"></p>
+</dialog>
 
 <section class="rsvp">
   <h2 class="script">Attendance</h2>
@@ -320,6 +349,26 @@ $("#gbList").addEventListener("submit", async e => {
     toast("삭제되었습니다");
   } catch { toast("삭제에 실패했습니다"); }
 });
+
+// 갤러리 (사진 20장: gallery/01.jpg ~ gallery/20.jpg)
+const GAL_N = 20, GAL_SHOW = 9;
+const galSrc = i => `gallery/${String(i + 1).padStart(2, "0")}.jpg`;
+$("#galGrid").innerHTML = Array.from({ length: GAL_N }, (_, i) =>
+  `<li class="${i >= GAL_SHOW ? "hide" : ""}"><span class="ph">${String(i + 1).padStart(2, "0")}</span><button type="button" data-i="${i}" aria-label="사진 ${i + 1} 크게 보기"><img src="${galSrc(i)}" alt="" loading="lazy" onerror="this.remove()"></button></li>`).join("");
+$("#galMore").addEventListener("click", e => {
+  const hidden = document.querySelectorAll("#galGrid li.hide");
+  if (hidden.length) { hidden.forEach(li => li.classList.remove("hide")); e.target.textContent = "접기"; }
+  else { document.querySelectorAll("#galGrid li").forEach((li, i) => li.classList.toggle("hide", i >= GAL_SHOW)); e.target.textContent = "사진 더보기"; $(".gal").scrollIntoView({ behavior: "smooth" }); }
+});
+const lb = $("#lb"); let cur = 0;
+const show = i => { cur = (i + GAL_N) % GAL_N; $("#lbImg").src = galSrc(cur); $("#lbCount").textContent = `${cur + 1} / ${GAL_N}`; };
+$("#galGrid").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (!b) return; show(+b.dataset.i); lb.showModal(); });
+$("#lbPrev").addEventListener("click", () => show(cur - 1));
+$("#lbNext").addEventListener("click", () => show(cur + 1));
+$("#lbClose").addEventListener("click", () => lb.close());
+let sx = null;
+lb.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
 
 // 참석 여부 팝업
 const dlg = $("#rsvpDlg");
