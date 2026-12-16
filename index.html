@@ -63,6 +63,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .way div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:16px 4px;border-bottom:1px solid rgba(251,244,236,.35)}
 .way dt{font-weight:600}
 .way dd{margin:0}
+.way .bus{display:inline-block;min-width:34px;font-size:12px;opacity:.8}
 
 /* 달력 */
 .cal table{margin:0 auto;border-collapse:collapse;font:300 15px/1 var(--latin)}
@@ -162,6 +163,7 @@ h2.script::after{content:"";display:block;width:84px;height:13px;margin:12px aut
   <div class="copyrow"><button class="pill fill" data-copy="서울 송파구 송파대로 155">주소 복사</button></div>
   <dl class="way">
     <div><dt>지하철</dt><dd>8호선 문정역 3번 출구 앞 (도보 5분)</dd></div>
+    <div><dt>버스</dt><dd><span class="bus">간선</span> 302, 303, 320, 333, 343, 345, 350, 360<br><span class="bus">지선</span> 3322, 3420<br><span class="bus">일반</span> 30, 31, 32, 100, 119, 331<br><span class="bus">직행</span> 1009, 1112, 1117, 1650</dd></div>
     <div><dt>주차</dt><dd>하객 주차 2시간 무료<br><span class="mute">동시 700대 주차 가능</span></dd></div>
   </dl>
 </section>
