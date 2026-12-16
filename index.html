@@ -61,7 +61,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .maps .pill{padding:0 6px;font-size:13px}
 .copyrow{margin-top:12px}
 .mapbox{margin:28px 0 0;border-radius:12px;overflow:hidden;background:var(--cream);box-shadow:0 8px 24px rgba(60,20,0,.22)}
-.mapbox iframe{display:block;width:100%;aspect-ratio:4/3;border:0}
+.ryakdo{display:block;width:100%;height:auto;font-family:var(--body)}
+.ryakdo .road{font-size:11px;fill:#857d74}
+.ryakdo .dir{font-size:10px;fill:#857d74}
+.ryakdo .m{font:600 14px var(--latin);fill:#fff}
+.ryakdo .ex{font:600 12px var(--latin);fill:var(--accent)}
+.ryakdo .lbl{font-size:13px;font-weight:600;fill:#2b2723}
+.ryakdo .sub{font-size:10.5px;fill:#857d74}
+.ryakdo .walk{font-size:12px;font-weight:600;fill:var(--pop)}
+.ryakdo .hall{font-size:12px;font-weight:600;fill:#fff}
+.ryakdo .hall2{font-size:10px;fill:rgba(255,255,255,.85)}
+.ryakdo .n{font:600 10px var(--latin);fill:#857d74}
 .way{margin:40px 0 0;font-size:13px;line-height:1.8;border-top:1px solid rgba(251,244,236,.35)}
 .way div{padding:16px 0;border-bottom:1px solid rgba(251,244,236,.35);text-align:center}
 .way dt{font-weight:600;font-size:13px;margin-bottom:4px}
@@ -192,7 +202,40 @@ h2.script::after{content:"";display:block;width:84px;height:13px;margin:12px aut
   <h2 class="script">Location</h2>
   <p class="venue">더컨벤션 송파문정</p>
   <p>서울 송파구 송파대로 155 NH송파농협<br><span class="mute">12층 그랜드볼룸</span></p>
-  <div class="mapbox"><iframe title="더컨벤션 송파문정 위치 지도" src="https://maps.google.com/maps?q=37.48411,127.12278&hl=ko&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  <div class="mapbox"><svg class="ryakdo" viewBox="0 0 320 300" role="img" aria-label="약도: 문정역 3번 출구로 나와 장지역 방향으로 약 230m 걸으면 오른쪽 NH송파농협 건물 11~13층">
+    <rect width="320" height="300" fill="#fbf8f3"/>
+    <!-- 송파대로 -->
+    <rect x="150" y="0" width="44" height="300" fill="#e9e1d6"/>
+    <line x1="172" y1="0" x2="172" y2="300" stroke="#fff" stroke-width="1.5" stroke-dasharray="8 7"/>
+    <text class="road" text-anchor="middle"><tspan x="214" y="128">송</tspan><tspan x="214" y="144">파</tspan><tspan x="214" y="160">대</tspan><tspan x="214" y="176">로</tspan></text>
+    <!-- 방향 -->
+    <text x="172" y="18" class="dir" text-anchor="middle">▲ 잠실 방면</text>
+    <text x="172" y="292" class="dir" text-anchor="middle">장지·성남 방면 ▼</text>
+    <!-- 문정역 -->
+    <g transform="translate(172 62)">
+      <circle r="15" fill="var(--accent)"/>
+      <text y="5" text-anchor="middle" class="m">8</text>
+    </g>
+    <text x="214" y="58" class="lbl">문정역</text>
+    <text x="214" y="74" class="sub">8호선</text>
+    <!-- 3번 출구 (서쪽 보도) -->
+    <g transform="translate(132 84)">
+      <rect x="-13" y="-10" width="26" height="20" rx="4" fill="#fff" stroke="var(--accent)"/>
+      <text y="5" text-anchor="middle" class="ex">3</text>
+    </g>
+    <text x="114" y="88" class="sub" text-anchor="end">3번 출구</text>
+    <!-- 걷는 길 -->
+    <path d="M132 96 L132 206" fill="none" stroke="var(--pop)" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+    <path d="M126 196 L132 206 L138 196" fill="none" stroke="var(--pop)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="118" y="150" class="walk" text-anchor="end">직진 약 230m</text>
+    <text x="118" y="166" class="sub" text-anchor="end">도보 4~5분</text>
+    <!-- 웨딩홀 -->
+    <rect x="22" y="208" width="112" height="56" rx="6" fill="var(--accent)"/>
+    <text x="78" y="232" text-anchor="middle" class="hall">더컨벤션 송파문정</text>
+    <text x="78" y="250" text-anchor="middle" class="hall2">NH송파농협 11~13층</text>
+    <!-- 방위 -->
+    <g transform="translate(290 34)"><text y="-8" text-anchor="middle" class="n">N</text><path d="M0 -4 L5 10 L0 6 L-5 10 Z" fill="#857d74"/></g>
+  </svg></div>
   <div class="maps">
     <a class="pill" href="https://map.naver.com/p/search/%EB%8D%94%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%86%A1%ED%8C%8C%EB%AC%B8%EC%A0%95" target="_blank" rel="noopener">네이버 지도</a>
     <a class="pill" href="https://map.kakao.com/link/search/%EB%8D%94%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%86%A1%ED%8C%8C%EB%AC%B8%EC%A0%95" target="_blank" rel="noopener">카카오맵</a>
