@@ -9,17 +9,18 @@
 <meta property="og:description" content="2027년 4월 10일 토요일 오후 1시 30분, 더컨벤션 송파문정">
 <meta property="og:image" content="main.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Allura&family=Libre+Caslon+Text&family=Jost:wght@300;400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Jost:wght@300;400&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-/* 종이 + 주황 블록이 번갈아 나오는 구성. 제목은 영문 필기체, 본문은 고운바탕 */
+/* 종이 + 주황 블록이 번갈아 나오는 구성. 제목 Allura, 숫자·영문 Jost Light, 한글 Pretendard Light */
 :root{color-scheme:light only;
   --bg:#e4e2dd;--paper:#f2eee9;--ink:#2b2723;--mute:#857d74;--rule:#d9d1c5;
   --accent:#f3753a;           /* 메인 포인트 주황 */
   --block:#c9541f;            /* 주황 블록 배경 (흰 글씨가 읽히도록 한 톤 진하게) */
   --cream:#fbf4ec;
-  --script:"Allura",cursive;--body:"Gowun Batang",serif;--latin:"Libre Caslon Text",serif;--sans:"Jost",sans-serif}
+  --script:"Allura",cursive;--body:"Pretendard",-apple-system,sans-serif;--latin:"Jost",sans-serif;--sans:"Jost",sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.85 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 15px/1.85 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
 .wrap{max-width:480px;margin:0 auto;background:var(--paper) url("paper.jpg") center top/100% auto repeat-y;box-shadow:0 0 40px rgba(0,0,0,.08)}
 p{margin:0}
 section{padding:72px 32px;text-align:center;position:relative}
@@ -50,17 +51,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 /* 초대 */
 .names{font-size:15px;line-height:2.1;margin-top:36px}
-.names b{font-size:17px;font-weight:700}
+.names b{font-size:17px;font-weight:600}
 .msg{line-height:2.15}
 
 /* 오시는 길 */
-.venue{font-size:18px;font-weight:700;margin-bottom:6px}
+.venue{font-size:18px;font-weight:600;margin-bottom:6px}
 .maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:28px}
 .maps .pill{padding:0 6px;font-size:13px}
 .copyrow{margin-top:12px}
 
 /* 달력 */
-.cal table{margin:0 auto;border-collapse:collapse;font:400 14px/1 var(--latin)}
+.cal table{margin:0 auto;border-collapse:collapse;font:300 15px/1 var(--latin)}
 .cal thead th{font:400 12px/1 var(--body);color:var(--mute);padding:0 0 14px;width:42px}
 .cal .monthrule{width:200px;height:1px;background:var(--rule);margin:-14px auto 22px}
 .cal td{height:40px;width:42px;text-align:center}
@@ -70,9 +71,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .cal td.day span{position:relative}
 .cal tbody{position:relative;z-index:0}
 .when{margin-top:30px}
-.when b{display:block;font:400 20px/1.4 var(--latin);letter-spacing:.06em;margin-bottom:4px}
+.when b{display:block;font:300 20px/1.4 var(--latin);letter-spacing:.1em;margin-bottom:4px}
 .dday{margin-top:18px;font-size:14px}
-.dday b{color:var(--accent);font-weight:700}
+.dday b{color:var(--accent);font-weight:600}
 
 /* 참석 여부 */
 .rsvp form{display:grid;gap:16px;text-align:left;margin-top:8px}
@@ -93,9 +94,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .card .note{font-size:13px;color:var(--mute);margin-bottom:18px}
 .acc details{border-top:1px solid var(--rule);text-align:left}
 .acc details:last-child{border-bottom:1px solid var(--rule)}
-.acc summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 4px;cursor:pointer;list-style:none;font-weight:700;font-size:15px}
+.acc summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 4px;cursor:pointer;list-style:none;font-weight:500;font-size:15px}
 .acc summary::-webkit-details-marker{display:none}
-.acc summary::after{content:"+";color:var(--accent);font:400 22px/1 var(--latin)}
+.acc summary::after{content:"+";color:var(--accent);font:300 22px/1 var(--latin)}
 .acc details[open] summary::after{content:"−"}
 .acc .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 16px;font-size:14px}
 .acc .row span{white-space:nowrap}
@@ -109,7 +110,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .gb ul{list-style:none;margin:0;padding:0;text-align:left;display:grid;gap:10px}
 .gb li{border:1px solid var(--rule);border-radius:12px;padding:16px 18px;background:rgba(255,255,255,.55)}
 .gb li .who{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:6px}
-.gb li .who b{color:var(--ink);font-weight:700}
+.gb li .who b{color:var(--ink);font-weight:600}
 .gb li p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
 .gb .del{min-height:0;padding:0 0 0 8px;border:0;background:none;font:inherit;font-size:12px;color:var(--mute);cursor:pointer}
 .gb .delf{display:flex;gap:6px;margin-top:10px}.gb .delf input{padding:8px 10px}
