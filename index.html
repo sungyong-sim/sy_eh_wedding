@@ -16,7 +16,8 @@
 :root{color-scheme:light only;
   --bg:#e4e2dd;--paper:#f2eee9;--ink:#2b2723;--mute:#857d74;--rule:#d9d1c5;
   --accent:#dc4405;           /* 메인 포인트: PANTONE 1665 C (섹션 배경과 같은 색) */
-  --pop:#fe5000;              /* 달력 하트·D-day: PANTONE Orange 021 C */
+  --pop:#fe5000;
+  --btn:#fe5000;              /* 버튼: PANTONE Orange 021 C */              /* 달력 하트·D-day: PANTONE Orange 021 C */
   --block:#dc4405;            /* 주황 섹션 배경: PANTONE 1665 C */            /* 주황 블록 배경 (흰 글씨가 읽히도록 한 톤 진하게) */
   --cream:#fbf4ec;
   --script:"Italiana",serif;--body:"Pretendard",-apple-system,sans-serif;--latin:"Jost",sans-serif;--sans:"Jost",sans-serif}
@@ -30,8 +31,8 @@ section{padding:72px 32px;text-align:center;position:relative}
 .block{background:var(--block);color:#fff;font-weight:400;box-shadow:inset 0 32px 40px -24px rgba(60,15,0,.45),inset 0 -32px 40px -24px rgba(60,15,0,.45)}
 .block .script{color:var(--cream)}
 .block .mute{color:rgba(255,255,255,.9)}
-.pill{font:inherit;font-size:14px;min-height:44px;padding:0 24px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.pill.fill{background:var(--accent);border-color:var(--accent);color:#fff}
+.pill{font:inherit;font-size:14px;min-height:44px;padding:0 24px;border-radius:999px;border:1px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.pill.fill{background:var(--btn);border-color:var(--btn);color:#fff}
 .block .pill{border-color:rgba(251,244,236,.85);color:var(--cream)}
 .block .pill.fill{background:var(--cream);border-color:var(--cream);color:var(--block)}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -111,7 +112,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .seg label{position:relative}
 .seg input{position:absolute;opacity:0}
 .seg span{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:14px;cursor:pointer;border:1px solid var(--rule);border-radius:999px;background:rgba(255,255,255,.5)}
-.seg input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+.seg input:checked+span{background:var(--btn);border-color:var(--btn);color:#fff}
 .seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
 .txt{font:inherit;font-size:16px;width:100%;padding:12px 16px;border:1px solid var(--rule);border-radius:12px;background:rgba(255,255,255,.55);color:var(--ink)}
 .rsvp .pill.fill{margin-top:6px;width:100%}
@@ -143,7 +144,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .gb li p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
 .gb .del{min-height:0;padding:0 0 0 8px;border:0;background:none;font:inherit;font-size:12px;color:var(--mute);cursor:pointer}
 .gb .delf{display:flex;gap:6px;margin-top:10px}.gb .delf input{padding:8px 10px}
-.gb .delf button{font:inherit;font-size:13px;border:1px solid var(--accent);border-radius:999px;background:none;color:var(--ink);padding:0 14px;cursor:pointer}
+.gb .delf button{font:inherit;font-size:13px;border:1px solid var(--btn);border-radius:999px;background:none;color:var(--ink);padding:0 14px;cursor:pointer}
 
 /* 마무리 */
 .foot{padding:80px 32px 88px}
