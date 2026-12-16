@@ -183,6 +183,14 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visib
 <div class="toast" id="toast" role="status"></div>
 
 </div>
+<style>
+/* 종이 질감 배경 (라이트 모드) */
+@media (prefers-color-scheme:light){
+.wrap{background:#f2eee9 url("paper.jpg") center top/100% auto repeat-y}
+.cal,.acc{background:rgba(110,90,70,.045)}
+.wrap button,.wrap .btn,.acc details,.gb li,.gb input,.gb textarea,.rsvp .txt,.hero img{background-color:rgba(255,255,255,.55)}
+}
+</style>
 <script>
 {
 // 실제 방명록 연동 시 Google Apps Script 웹앱 URL 입력 (외부 호스팅에서만 동작)
