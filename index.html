@@ -59,6 +59,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:28px}
 .maps .pill{padding:0 6px;font-size:13px}
 .copyrow{margin-top:12px}
+.way{margin:40px 0 0;text-align:left;border-top:1px solid rgba(251,244,236,.35)}
+.way div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:16px 4px;border-bottom:1px solid rgba(251,244,236,.35)}
+.way dt{font-weight:600}
+.way dd{margin:0}
 
 /* 달력 */
 .cal table{margin:0 auto;border-collapse:collapse;font:300 15px/1 var(--latin)}
@@ -156,6 +160,10 @@ h2.script::after{content:"";display:block;width:84px;height:13px;margin:12px aut
     <a class="pill" id="tmap" href="tmap://search?name=%EB%8D%94%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%86%A1%ED%8C%8C%EB%AC%B8%EC%A0%95">티맵</a>
   </div>
   <div class="copyrow"><button class="pill fill" data-copy="서울 송파구 송파대로 155">주소 복사</button></div>
+  <dl class="way">
+    <div><dt>지하철</dt><dd>8호선 문정역 3번 출구 앞 (도보 5분)</dd></div>
+    <div><dt>주차</dt><dd>하객 주차 2시간 무료<br><span class="mute">동시 700대 주차 가능</span></dd></div>
+  </dl>
 </section>
 
 <section class="cal">
