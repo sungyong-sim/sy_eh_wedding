@@ -152,6 +152,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .toast.on{opacity:1;transform:translate(-50%,0)}
 h2.script::after{content:"";display:block;width:84px;height:13px;margin:12px auto 0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18'%3E%3Cpath d='M2 9c12-10 22-10 30 0s18 10 28 0 20-10 28 0 18 10 30 0' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18'%3E%3Cpath d='M2 9c12-10 22-10 30 0s18 10 28 0 20-10 28 0 18 10 30 0' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.8}
 .cal h2.script::after{display:none}
+
+/* 색 조합 미리보기: 주소 뒤 ?theme=peach / brown / paper */
+:root[data-theme=peach]{--block:#f6dccb}
+:root[data-theme=peach] .block,:root[data-theme=paper] .block{color:var(--ink)}
+:root[data-theme=peach] .block .script,:root[data-theme=paper] .block .script{color:var(--accent)}
+:root[data-theme=peach] .block .mute,:root[data-theme=paper] .block .mute{color:var(--mute)}
+:root[data-theme=peach] .block .pill,:root[data-theme=paper] .block .pill{border-color:var(--accent);color:var(--ink)}
+:root[data-theme=peach] .block .pill.fill,:root[data-theme=paper] .block .pill.fill{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme=peach] .way,:root[data-theme=peach] .way div,:root[data-theme=paper] .way,:root[data-theme=paper] .way div{border-color:var(--rule)}
+:root[data-theme=peach] .gal .grid .ph,:root[data-theme=paper] .gal .grid .ph{color:var(--mute);border-color:var(--rule)}
+:root[data-theme=brown]{--block:#3b2a22}
+:root[data-theme=brown] .block .script{color:var(--accent)}
+:root[data-theme=paper]{--block:rgba(120,90,60,.06)}
+:root[data-theme=paper] .block{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 </style>
 </head>
 <body>
@@ -264,6 +278,8 @@ h2.script::after{content:"";display:block;width:84px;height:13px;margin:12px aut
 
 </div>
 <script>
+// 색 조합 미리보기 (?theme=)
+{ const t = new URLSearchParams(location.search).get("theme"); if (["peach","brown","paper"].includes(t)) document.documentElement.dataset.theme = t; }
 {
 // 실제 방명록 연동 시 Google Apps Script 웹앱 URL 입력 (외부 호스팅에서만 동작)
 const GAS_URL = "https://script.google.com/macros/s/AKfycbyAVARHTqROFF5sk2qRSiDVYxum7mRnP7ftjN0fVMi2mGsD2TgCxQLAK64AhlrD1DT5/exec";
