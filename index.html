@@ -85,6 +85,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 /* 참석 여부 */
 .modal{width:min(92vw,420px);max-height:90vh;overflow:auto;border:0;border-radius:18px;padding:40px 26px 28px;background:var(--paper) url("paper.jpg") center top/100% auto;color:var(--ink);box-shadow:0 20px 60px rgba(40,15,0,.35);text-align:center}
+.modal .later{margin-top:14px;border:0;background:none;font:inherit;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:36px}
 .modal::backdrop{background:rgba(30,18,10,.55)}
 .modal .script{margin-bottom:12px}
 .modal .x{position:absolute;right:12px;top:10px;width:40px;height:40px;border:0;background:none;font:300 28px/1 var(--latin);color:var(--mute);cursor:pointer}
@@ -204,6 +205,7 @@ h2.script::after{content:"";display:block;width:84px;height:13px;margin:12px aut
       <button class="pill fill submit" type="submit">참석 여부 전달하기</button>
     </form>
   </div>
+  <button class="later" type="button" id="rsvpLater">나중에 할게요</button>
 </dialog>
 
 <section class="acc block">
@@ -323,6 +325,10 @@ const dlg = $("#rsvpDlg");
 $("#rsvpOpen").addEventListener("click", () => dlg.showModal());
 $("#rsvpClose").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+// 접속하면 바로 팝업 (이미 전달한 사람에게는 다시 띄우지 않음)
+const done = () => { try { return localStorage.getItem("rsvpDone") === "1"; } catch { return false; } };
+if (!done()) setTimeout(() => { if (!dlg.open) dlg.showModal(); }, 600);
+$("#rsvpLater").addEventListener("click", () => dlg.close());
 
 // 참석 여부
 const rf = $("#rsvpForm");
@@ -335,6 +341,7 @@ rf.addEventListener("submit", async ev => {
   const btn = rf.querySelector(".submit"); btn.disabled = true;
   try {
     if (GAS_URL) { const r = await api(body); if (!r.ok) throw 0; }
+    try { localStorage.setItem("rsvpDone", "1"); } catch {}
     rf.outerHTML = `<p class="done">${esc(body.name)}님, 소중한 마음 감사합니다.<br><span class="mute" style="font-size:14px">${no ? "마음만으로도 큰 축복입니다." : "4월 10일에 뵙겠습니다."}</span></p>`;
   } catch { toast("전달에 실패했습니다. 다시 시도해 주세요"); btn.disabled = false; }
 });
