@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200;300;400&family=Hahmlet:wght@200;300;400&family=Nanum+Myeongjo:wght@400;700;800&family=Song+Myung&family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@500;600&family=Noto+Serif+KR:wght@500;600&family=Diphylleia&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Great+Vibes&family=Alex+Brush&family=Allura&family=Parisienne&family=Italianno&family=Monsieur+La+Doulaise&family=Mrs+Saint+Delafield&family=Petit+Formal+Script&family=Corinthia&family=Ephesis&family=Sacramento&family=Tangerine:wght@400&family=Cormorant+Garamond:ital,wght@1,400&family=Playfair+Display:ital@1&family=Bodoni+Moda:ital@1&family=Italiana&family=Gilda+Display&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400&family=Jost:wght@300;400&family=Libre+Caslon+Text&family=Gowun+Dodum&family=Allura&display=swap">
 <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -27,6 +28,10 @@ h1.sub{margin-top:48px;color:#2b2723;font-size:16px}
 </head>
 <body>
 <div class="wrap">
+<h1 class="sub">A. 날짜·숫자 폰트 (A1~A9)</h1>
+<div id="listNum"></div>
+<h1 class="sub">B. 한글 본문 폰트 (B1~B9)</h1>
+<div id="listKo"></div>
 <h1 class="sub">영문 제목 폰트 (번호로 골라 주세요)</h1>
 <div id="list3"></div>
 <h1 class="sub">송명과 비슷한 느낌 (붓으로 쓴 듯한 클래식 명조)</h1>
@@ -54,6 +59,36 @@ document.getElementById("list").innerHTML = fonts.map(([label, fam, w, ls], i) =
    <span class="n" style="font-family:'${fam}';font-weight:${w};letter-spacing:${ls}">심성용</span><span class="amp">&amp;</span>
    <span class="n" style="font-family:'${fam}';font-weight:${w};letter-spacing:${ls}">김은현</span></div>`).join("");
 
+const nums = [
+  ["A1. Cormorant Garamond (지금)", "Cormorant Garamond", 500, "normal"],
+  ["A2. Playfair Display", "Playfair Display", 400, "normal"],
+  ["A3. Bodoni Moda", "Bodoni Moda", 400, "normal"],
+  ["A4. Libre Caslon", "Libre Caslon Text", 400, "normal"],
+  ["A5. Marcellus", "Marcellus", 400, "normal"],
+  ["A6. Italiana", "Italiana", 400, "normal"],
+  ["A7. Gilda Display", "Gilda Display", 400, "normal"],
+  ["A8. Montserrat Light (모던 고딕)", "Montserrat", 300, "normal"],
+  ["A9. Jost Light (모던 고딕)", "Jost", 300, "normal"],
+];
+document.getElementById("listNum").innerHTML = nums.map(([label, fam, w, st]) =>
+  `<div class="card"><div class="label" style="color:#2b2723">${label}</div>
+   <div style="font-family:'${fam}';font-weight:${w};font-style:${st};font-size:22px;letter-spacing:.06em">2027. 04. 10 SAT 1:30 PM</div>
+   <div style="font-family:'${fam}';font-weight:${w};font-size:13px;letter-spacing:.32em;margin-top:10px">SAVE THE DATE</div></div>`).join("");
+const kos = [
+  ["B1. 고운바탕 (지금)", "Gowun Batang", 400],
+  ["B2. 마루부리", "MaruBuri", 400],
+  ["B3. 함렛 Light", "Hahmlet", 300],
+  ["B4. Noto Serif KR Light", "Noto Serif KR", 300],
+  ["B5. 나눔명조", "Nanum Myeongjo", 400],
+  ["B6. 송명", "Song Myung", 400],
+  ["B7. 프리텐다드 Light (고딕)", "Pretendard", 300],
+  ["B8. 고운돋움 (고딕)", "Gowun Dodum", 400],
+  ["B9. 직지체", "CBNUJIKJI", 400],
+];
+document.getElementById("listKo").innerHTML = kos.map(([label, fam, w]) =>
+  `<div class="card"><div class="label" style="color:#2b2723">${label}</div>
+   <p style="font-family:'${fam}';font-weight:${w};font-size:15px;line-height:2.1">2025년 봄, 소개팅으로 처음 만나<br>서로의 계절이 되어 준 두 사람이<br>이제 평생을 함께 걸어가려 합니다.</p>
+   <p style="font-family:'${fam}';font-weight:${w};font-size:15px;margin-top:14px">심규락 · 김수정의 아들 <b>성용</b></p></div>`).join("");
 const en = [
   ["1. Pinyon Script (지금)", "Pinyon Script", 400, "normal", 1],
   ["2. Great Vibes", "Great Vibes", 400, "normal", 1],

@@ -9,7 +9,7 @@
 <meta property="og:description" content="2027년 4월 10일 토요일 오후 1시 30분, 더컨벤션 송파문정">
 <meta property="og:image" content="main.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Pinyon+Script&family=Alex+Brush&family=Allura&family=Ephesis&family=Cormorant+Garamond:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Allura&family=Cormorant+Garamond:wght@500&display=swap">
 <style>
 /* 종이 + 주황 블록이 번갈아 나오는 구성. 제목은 영문 필기체, 본문은 고운바탕 */
 :root{color-scheme:light only;
@@ -17,7 +17,7 @@
   --accent:#f3753a;           /* 메인 포인트 주황 */
   --block:#c9541f;            /* 주황 블록 배경 (흰 글씨가 읽히도록 한 톤 진하게) */
   --cream:#fbf4ec;
-  --script:"Pinyon Script",cursive;--body:"Gowun Batang",serif;--latin:"Cormorant Garamond",serif}
+  --script:"Allura",cursive;--body:"Gowun Batang",serif;--latin:"Cormorant Garamond",serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.85 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
 .wrap{max-width:480px;margin:0 auto;background:var(--paper) url("paper.jpg") center top/100% auto repeat-y;box-shadow:0 0 40px rgba(0,0,0,.08)}
@@ -211,9 +211,6 @@ h2.script::after{content:"";display:block;width:84px;height:13px;margin:12px aut
 
 </div>
 <script>
-// 영문 폰트 미리보기: 주소 뒤에 ?en=alex / allura / ephesis
-{ const f = { alex: "Alex Brush", allura: "Allura", ephesis: "Ephesis" }[new URLSearchParams(location.search).get("en")];
-  if (f) document.documentElement.style.setProperty("--script", `"${f}",cursive`); }
 {
 // 실제 방명록 연동 시 Google Apps Script 웹앱 URL 입력 (외부 호스팅에서만 동작)
 const GAS_URL = "https://script.google.com/macros/s/AKfycbyAVARHTqROFF5sk2qRSiDVYxum7mRnP7ftjN0fVMi2mGsD2TgCxQLAK64AhlrD1DT5/exec";
