@@ -225,6 +225,17 @@ h2.script::after{content:"";display:block;width:84px;height:13px;margin:12px aut
   <p class="lbc" id="lbCount"></p>
 </dialog>
 
+<section class="gb">
+  <h2 class="script">Wishes</h2>
+  <p class="mute" style="font-size:14px;margin-bottom:24px">두 사람에게 축하 한마디 남겨주세요</p>
+  <form id="gbForm">
+    <div class="two"><input class="txt" id="gbName" maxlength="20" placeholder="이름" required aria-label="이름"><input class="txt" id="gbPw" type="password" maxlength="20" placeholder="비밀번호 (삭제용)" aria-label="비밀번호"></div>
+    <textarea class="txt" id="gbMsg" maxlength="300" placeholder="축하 메시지를 남겨주세요" required aria-label="메시지"></textarea>
+    <button class="pill fill submit" type="submit">남기기</button>
+  </form>
+  <ul id="gbList"></ul>
+</section>
+
 <section class="rsvp">
   <h2 class="script">Attendance</h2>
   <p class="mute" style="font-size:14px">원활한 예식 준비를 위해<br>참석 여부를 미리 전해주시면 감사하겠습니다.</p>
@@ -259,16 +270,6 @@ h2.script::after{content:"";display:block;width:84px;height:13px;margin:12px aut
   </div>
 </section>
 
-<section class="gb">
-  <h2 class="script">Wishes</h2>
-  <p class="mute" style="font-size:14px;margin-bottom:24px">두 사람에게 축하 한마디 남겨주세요</p>
-  <form id="gbForm">
-    <div class="two"><input class="txt" id="gbName" maxlength="20" placeholder="이름" required aria-label="이름"><input class="txt" id="gbPw" type="password" maxlength="20" placeholder="비밀번호 (삭제용)" aria-label="비밀번호"></div>
-    <textarea class="txt" id="gbMsg" maxlength="300" placeholder="축하 메시지를 남겨주세요" required aria-label="메시지"></textarea>
-    <button class="pill fill submit" type="submit">남기기</button>
-  </form>
-  <ul id="gbList"></ul>
-</section>
 
 <footer class="foot block" style="text-align:center">
   <svg class="squiggle" aria-hidden="true"><use href="#sq"/></svg>
