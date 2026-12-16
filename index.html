@@ -84,6 +84,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .dday b{color:var(--accent);font-weight:600}
 
 /* 참석 여부 */
+.modal{width:min(92vw,420px);max-height:90vh;overflow:auto;border:0;border-radius:18px;padding:40px 26px 28px;background:var(--paper) url("paper.jpg") center top/100% auto;color:var(--ink);box-shadow:0 20px 60px rgba(40,15,0,.35);text-align:center}
+.modal::backdrop{background:rgba(30,18,10,.55)}
+.modal .script{margin-bottom:12px}
+.modal .x{position:absolute;right:12px;top:10px;width:40px;height:40px;border:0;background:none;font:300 28px/1 var(--latin);color:var(--mute);cursor:pointer}
+.modal[open]{animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}}
 .rsvp form{display:grid;gap:16px;text-align:left;margin-top:8px}
 .rsvp .lab{font-size:13px;color:var(--mute);margin-bottom:6px}
 .seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
@@ -183,14 +189,22 @@ h2.script::after{content:"";display:block;width:84px;height:13px;margin:12px aut
 <section class="rsvp">
   <h2 class="script">Attendance</h2>
   <p class="mute" style="font-size:14px">원활한 예식 준비를 위해<br>참석 여부를 미리 전해주시면 감사하겠습니다.</p>
-  <form id="rsvpForm">
-    <div><div class="lab">구분</div><div class="seg"><label><input type="radio" name="side" value="신랑측" required><span>신랑측</span></label><label><input type="radio" name="side" value="신부측"><span>신부측</span></label></div></div>
-    <div><div class="lab">참석 여부</div><div class="seg"><label><input type="radio" name="attend" value="참석" required><span>참석</span></label><label><input type="radio" name="attend" value="불참"><span>불참</span></label></div></div>
-    <div><div class="lab">성함</div><input class="txt" name="name" maxlength="20" required placeholder="이름" aria-label="성함"></div>
-    <div class="ifgo"><div class="lab">참석 인원 (본인 포함)</div><input class="txt" name="count" type="number" min="1" max="20" value="1" inputmode="numeric" aria-label="참석 인원"></div>
-    <button class="pill fill submit" type="submit">참석 여부 전달하기</button>
-  </form>
+  <button class="pill fill" id="rsvpOpen" type="button" style="margin-top:28px">참석 의사 전달하기</button>
 </section>
+
+<dialog class="modal" id="rsvpDlg" aria-labelledby="rsvpTitle">
+  <button class="x" type="button" id="rsvpClose" aria-label="닫기">×</button>
+  <h2 class="script" id="rsvpTitle">Attendance</h2>
+  <div class="rsvp">
+  <form id="rsvpForm">
+      <div><div class="lab">구분</div><div class="seg"><label><input type="radio" name="side" value="신랑측" required><span>신랑측</span></label><label><input type="radio" name="side" value="신부측"><span>신부측</span></label></div></div>
+      <div><div class="lab">참석 여부</div><div class="seg"><label><input type="radio" name="attend" value="참석" required><span>참석</span></label><label><input type="radio" name="attend" value="불참"><span>불참</span></label></div></div>
+      <div><div class="lab">성함</div><input class="txt" name="name" maxlength="20" required placeholder="이름" aria-label="성함"></div>
+      <div class="ifgo"><div class="lab">참석 인원 (본인 포함)</div><input class="txt" name="count" type="number" min="1" max="20" value="1" inputmode="numeric" aria-label="참석 인원"></div>
+      <button class="pill fill submit" type="submit">참석 여부 전달하기</button>
+    </form>
+  </div>
+</dialog>
 
 <section class="acc block">
   <h2 class="script">With Heart</h2>
@@ -303,6 +317,12 @@ $("#gbList").addEventListener("submit", async e => {
     toast("삭제되었습니다");
   } catch { toast("삭제에 실패했습니다"); }
 });
+
+// 참석 여부 팝업
+const dlg = $("#rsvpDlg");
+$("#rsvpOpen").addEventListener("click", () => dlg.showModal());
+$("#rsvpClose").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 
 // 참석 여부
 const rf = $("#rsvpForm");
