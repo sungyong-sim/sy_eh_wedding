@@ -188,6 +188,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 #upForm{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:22px;padding:10px 28px 28px}
 #upForm[hidden],.upDone[hidden]{display:none}
 #upGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#upGrid{flex:none}
 #upGrid>*{aspect-ratio:1;position:relative;border-radius:6px;overflow:hidden}
 #upGrid img{width:100%;height:100%;object-fit:cover;display:block}
 #upGrid .rm{position:absolute;right:0;top:0;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
@@ -205,6 +206,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .upDone{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:24px;padding:28px 28px 32px;text-align:center}
 .upDone img{width:min(62%,246px);height:auto}.upDone .acts{width:100%;display:grid;gap:10px}
 .feedTop{flex:none;padding:0 24px 14px;text-align:center}.feedTop p{font-size:16px;font-weight:500;margin-bottom:12px}
+.feedTop .three{grid-template-columns:1.25fr 1fr 1fr}
+#feedList .wait{grid-column:1/-1;background:none;box-shadow:none;padding:14px 0;text-align:center;font-size:13px;color:#5f564e}
 .feedTop .seg button{font:inherit;font-size:14px;min-height:44px;border-radius:999px;border:1px solid var(--btn);background:none;color:var(--ink);cursor:pointer}
 .feedTop .seg button[aria-pressed=true]{background:var(--btn);color:#fff}
 #feedList{flex:1;min-height:0;overflow-y:auto;list-style:none;margin:0;padding:6px 24px 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
@@ -358,7 +361,7 @@ h2.script::after{content:"";display:block;width:84px;height:13px;margin:12px aut
 <dialog class="sheet" id="upDlg" aria-labelledby="upTitle">
   <div class="bar"><button type="button" data-close aria-label="닫기">‹</button><h2 class="script" id="upTitle" tabindex="-1" autofocus>Guest Snap</h2></div>
   <form id="upForm" novalidate>
-    <div><h3>사진 올리기</h3><p class="sub">한 번에 5장까지 올릴 수 있어요</p></div>
+    <div><h3>사진 올리기</h3><p class="sub"><span id="upLeft">한 분이 20장까지 올릴 수 있어요</span></p></div>
     <div id="upGrid"><label id="upAdd"><b aria-hidden="true">+</b>사진 추가<input type="file" id="upFile" accept="image/*" multiple></label></div>
     <div class="upTwo">
       <label>이름<input class="txt" id="upName" maxlength="20" placeholder="이름" autocomplete="name"></label>
@@ -377,7 +380,7 @@ h2.script::after{content:"";display:block;width:84px;height:13px;margin:12px aut
 
 <dialog class="sheet" id="feedDlg" aria-labelledby="feedTitle">
   <div class="bar"><button type="button" data-close aria-label="닫기">‹</button><h2 class="script" id="feedTitle" tabindex="-1" autofocus>Guest Snap</h2></div>
-  <div class="feedTop"><p id="feedMsg">마음에 드는 사진에 하트를 눌러주세요</p><div class="seg"><button type="button" data-sort="heart" aria-pressed="true">하트 많은 순</button><button type="button" data-sort="new" aria-pressed="false">최신순</button></div></div>
+  <div class="feedTop"><p id="feedMsg">마음에 드는 사진에 하트를 눌러주세요</p><div class="seg three"><button type="button" data-sort="heart" aria-pressed="true">하트 많은 순</button><button type="button" data-sort="new" aria-pressed="false">최신순</button><button type="button" data-sort="mine" aria-pressed="false">내 사진</button></div></div>
   <ul id="feedList"></ul>
   <div class="feedBot" id="feedBot"><button class="pill fill" id="feedUp" type="button">사진 올리기</button></div>
 </dialog>
@@ -583,22 +586,35 @@ const SNAP_OPEN = new Date("2027-04-10T00:00:00+09:00"), SNAP_UP_END = new Date(
 const snapTest = new URLSearchParams(location.search).get("snap") === "test";
 const canUp = () => (snapTest || new Date() >= SNAP_OPEN) && new Date() < SNAP_UP_END;
 const canHeart = () => new Date() < SNAP_HEART_END;
-const UP_MAX = 5;
+const UP_TOTAL = 20, UP_MAX = 10; // 한 사람 전체 / 한 번에 고르는 수 (한 번에 많으면 폰이 느려짐)
 // 하트 중복을 막기 위한 기기별 임의 값 (개인정보 아님)
 const voter = (() => {
   const make = () => "v" + [...crypto.getRandomValues(new Uint8Array(12))].map(x => x.toString(16).padStart(2, "0")).join("");
   try { let v = localStorage.getItem("snapVoter"); if (!v) localStorage.setItem("snapVoter", v = make()); return v; } catch { return make(); }
 })();
-let snaps = [], sort = "heart", order = [], viewing = null;
+// 내가 누른 하트와 올린 사진은 이 기기에 기억 (서버 목록은 모두에게 같은 것을 보내 빠르게)
+const keep = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch { return null; } };
+const liked = new Set(keep("snapLiked") || []), mine = new Map(keep("snapMine") || []);
+const saveLiked = () => keep("snapLiked", [...liked]), saveMine = () => keep("snapMine", [...mine]);
+const uuid = () => { const h = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, "0")).join(""); return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`; };
+let snaps = [], fan = [], info = { total: 0, best: 0, win: [] }, sort = "heart", more = false, loading = 0, viewing = null;
+const wait = ms => new Promise(ok => setTimeout(ok, ms));
+// 한꺼번에 몰려 서버가 거절하면 간격을 늘려 가며 다시 보냄. 사람마다 시간이 달라야 다시 몰리지 않음
+const retry = async (run, times, onWait) => {
+  for (let i = 0; ; i++) {
+    try { return await run(); }
+    catch (e) { if (i >= times) throw e; if (onWait) onWait(); await wait(Math.min(20000, 1500 * 2 ** i) * (.5 + Math.random())); }
+  }
+};
 const snapUrl = (s, w) => `https://lh3.googleusercontent.com/d/${encodeURIComponent(s.file)}=w${w}`;
 const snapImg = (s, w) => `<img src="${esc(snapUrl(s, w))}" data-alt-src="https://drive.google.com/thumbnail?id=${esc(encodeURIComponent(s.file))}&sz=w${w}" alt="${esc(s.name)}님이 올린 사진" loading="lazy">`;
 // 첫 주소로 안 열리면 드라이브 썸네일 주소로 한 번 더
 document.addEventListener("error", e => { const a = e.target.dataset && e.target.dataset.altSrc; if (a) { delete e.target.dataset.altSrc; e.target.src = a; } }, true);
 const heartBtn = s => `<button class="hrt" type="button" data-heart="${esc(s.id)}" aria-pressed="${s.liked}" aria-label="${esc(s.name)}님 사진에 하트, 현재 ${s.likes}개">${HEART.replace('fill="currentColor" ', "")}<span>${s.likes}</span></button>`;
-const best = () => Math.max(1, ...snaps.map(s => s.likes));
+const best = () => Math.max(1, info.best, ...snaps.map(s => s.likes));
 
 const renderSnap = ready => {
-  const top = [...snaps].sort((a, b) => b.likes - a.likes).slice(0, 3);
+  const top = fan;
   // 가운데(세 번째 칸)에 하트가 가장 많은 사진. 3장이 모이기 전에는 예시 그림
   $("#snapFan").innerHTML = top.length === 3
     ? [top[1], top[2], top[0]].map(s => `<div class="pola">${snapImg(s, 400)}<p>${HEART}<span>${s.likes}</span></p></div>`).join("")
@@ -607,31 +623,31 @@ const renderSnap = ready => {
   up.disabled = !ready || !canUp();
   up.hidden = ended;
   up.textContent = !ready ? "준비 중이에요" : canUp() ? "사진 올리기" : "4월 10일 예식 날에 열려요";
-  $("#feedOpen").hidden = !ready || (!canUp() && !ended && !snaps.length);
+  $("#feedOpen").hidden = !ready || (!canUp() && !ended && !info.total);
   $("#feedOpen").textContent = canHeart() ? "사진 구경하고 하트 누르기" : "사진 구경하기";
   $("#feedBot").hidden = !canUp();
   $("#feedMsg").textContent = canHeart() ? "마음에 드는 사진에 하트를 눌러주세요" : "함께 담아주신 저희의 하루입니다";
-  const win = snaps.filter(s => s.win);
-  $("#snapWin").hidden = !win.length;
-  $("#snapWin").textContent = win.length ? `축하합니다! 선물의 주인공은 ${win.map(s => s.name + "님").join(", ")}입니다` : "";
+  $("#snapWin").hidden = !info.win.length;
+  $("#snapWin").textContent = info.win.length ? `축하합니다! 선물의 주인공은 ${info.win.map(n => n + "님").join(", ")}입니다` : "";
 };
-const loadSnaps = async () => {
-  const r = await (await fetch(`${GAS_URL}?type=snaps&voter=${voter}`)).json();
-  if (!r || !Array.isArray(r.snaps)) return false; // 아직 사진 기능이 없는 이전 서버
-  // 방금 누른 하트가 아직 저장 중이면 화면 값을 유지
-  snaps = r.snaps.map(s => { const w = want.get(s.id); if (w !== undefined && w !== s.liked) { s.likes += w ? 1 : -1; s.liked = w; } return s; });
-  return true;
+const getSnaps = async q => {
+  const r = await (await fetch(`${GAS_URL}?type=snaps&${q}`)).json();
+  if (!r || !Array.isArray(r.snaps)) return null; // 아직 사진 기능이 없는 이전 서버
+  info = { total: r.total, best: r.best, win: r.win };
+  r.snaps.forEach(s => { s.liked = liked.has(s.id); if (s.liked && !s.likes) s.likes = 1; });
+  return r;
 };
+const loadFan = async () => { const r = await getSnaps("sort=heart"); if (r) fan = r.snaps.slice(0, 3); return !!r; };
 const toPhoto = () => { if (location.hash === "#photo") $("#photo").scrollIntoView(); };
 const startSnap = async () => {
   const byQr = location.hash === "#photo";
   if (byQr) { $("#photo").hidden = false; renderSnap(false); $("#upOpen").textContent = "불러오는 중"; requestAnimationFrame(toPhoto); }
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     try {
-      const ready = await loadSnaps();
+      const ready = await loadFan();
       if (ready || byQr) { $("#photo").hidden = false; renderSnap(ready); }
       return;
-    } catch { await new Promise(ok => setTimeout(ok, 2000)); }
+    } catch { await wait(1500 + Math.random() * 2500); }
   }
   if (byQr) { $("#upOpen").textContent = "연결이 어려워요. 새로고침해 주세요"; }
 };
@@ -640,6 +656,7 @@ const startSnap = async () => {
 const want = new Map(), sending = new Set();
 const paintHeart = s => {
   document.querySelectorAll(`[data-heart="${CSS.escape(s.id)}"]`).forEach(b => { b.outerHTML = heartBtn(s); });
+  if (s.liked) liked.add(s.id); else liked.delete(s.id); saveLiked();
   const b = best(); document.querySelectorAll("#feedList li[data-id]").forEach(li => { const x = snaps.find(y => y.id === li.dataset.id); li.querySelector(".top").hidden = !x || x.likes < b; });
 };
 const setLike = (s, on) => { if (s.liked !== on) { s.liked = on; s.likes += on ? 1 : -1; } paintHeart(s); };
@@ -648,7 +665,7 @@ const pushHeart = async id => {
   sending.add(id);
   let saved = !want.get(id);
   try {
-    while (want.get(id) !== saved) { const on = want.get(id); const r = await api({ action: "heart", id, voter, on }); if (!r.ok) throw r; saved = on; }
+    while (want.get(id) !== saved) { const on = want.get(id); const r = await retry(() => api({ action: "heart", id, voter, on }), 4); if (!r.ok) throw r; saved = on; }
   } catch (e) {
     const s = snaps.find(x => x.id === id); if (s) setLike(s, saved);
     toast(e && e.why === "closed" ? "하트 누르기가 마감되었습니다" : "하트가 저장되지 않았습니다. 다시 눌러주세요");
@@ -657,43 +674,59 @@ const pushHeart = async id => {
 };
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-heart]"); if (!b) return;
-  const s = snaps.find(x => x.id === b.dataset.heart); if (!s) return;
+  const s = b.closest("#sv") ? viewing : snaps.find(x => x.id === b.dataset.heart); if (!s) return;
   if (!canHeart()) { toast("하트 누르기가 마감되었습니다"); return; }
   const inView = !!b.closest("#sv");
   want.set(s.id, !s.liked); setLike(s, !s.liked); pushHeart(s.id);
   (inView ? $("#sv") : $("#feedList")).querySelector(`[data-heart="${CSS.escape(s.id)}"]`).focus({ preventScroll: true });
 });
 
-// 모아보기. 하트를 누를 때마다 자리가 바뀌지 않도록 순서는 열 때와 정렬을 바꿀 때만 정함
-const sortSnaps = () => { const i = new Map(snaps.map((s, n) => [s.id, n])); order = [...snaps].sort((a, b) => (sort === "heart" ? b.likes - a.likes : 0) || i.get(b.id) - i.get(a.id)).map(s => s.id); };
-const renderFeed = () => {
-  const b = best(), label = canHeart() ? "지금 1등" : "하트 1등";
-  $("#feedList").innerHTML = order.map(id => snaps.find(s => s.id === id)).filter(Boolean).map(s => `<li data-id="${esc(s.id)}"><button class="view" type="button" data-view="${esc(s.id)}" aria-label="${esc(s.name)}님 사진 크게 보기">${snapImg(s, 600)}</button><span class="top" ${s.likes < b ? "hidden" : ""}>${label}</span><div class="meta"><span>${esc(s.name)}</span>${heartBtn(s)}</div></li>`).join("")
-    || `<li class="none">${canUp() ? "첫 사진을 올려주세요" : "아직 올라온 사진이 없어요"}</li>`;
+// 모아보기. 40장씩 받아 아래로 내리면 이어 붙임. 하트를 눌러도 자리는 그대로
+const card = s => `<li data-id="${esc(s.id)}"><button class="view" type="button" data-view="${esc(s.id)}" aria-label="${esc(s.name)}님 사진 크게 보기">${snapImg(s, 600)}</button><span class="top" ${s.likes < best() ? "hidden" : ""}>${canHeart() ? "지금 1등" : "하트 1등"}</span><div class="meta"><span>${esc(s.name)}</span>${heartBtn(s)}</div></li>`;
+const tail = t => { const w = $("#feedList .wait"); if (w) w.remove(); if (t) $("#feedList").insertAdjacentHTML("beforeend", `<li class="wait">${t}</li>`); };
+const loadMore = async first => {
+  if (loading && !first) return;
+  const turn = loading = Date.now() + Math.random();
+  if (first) { snaps = []; more = false; $("#feedList").innerHTML = ""; $("#feedList").scrollTop = 0; }
+  tail("사진을 불러오는 중이에요");
+  try {
+    const q = sort === "mine" ? `ids=${[...mine.keys()].join(",")}` : `sort=${sort}&from=${snaps.length}`;
+    const r = sort === "mine" && !mine.size ? { snaps: [], more: false } : await retry(() => getSnaps(q), 3);
+    if (turn !== loading) return; // 그사이 다른 정렬을 누름
+    if (!r) throw 0;
+    const have = new Set(snaps.map(s => s.id)), add = r.snaps.filter(s => !have.has(s.id));
+    // 방금 올린 내 사진은 서버 목록에 아직 없어도 맨 앞에 보여줌
+    if (first && sort !== "heart") mine.forEach((m, id) => { if ((sort === "mine" || Date.now() - m.at < 60000) && !add.some(s => s.id === id)) add.unshift({ id, file: m.file, name: m.name, likes: liked.has(id) ? 1 : 0, liked: liked.has(id) }); });
+    snaps.push(...add); more = r.more && add.length > 0;
+    tail(); $("#feedList").insertAdjacentHTML("beforeend", add.map(card).join(""));
+    if (!snaps.length) $("#feedList").innerHTML = `<li class="none">${sort === "mine" ? "아직 올린 사진이 없어요" : canUp() ? "첫 사진을 올려주세요" : "아직 올라온 사진이 없어요"}</li>`;
+  } catch { if (turn === loading) { more = false; tail(`사진을 불러오지 못했어요<br><button class="pill" type="button" id="feedRetry" style="width:auto;margin-top:10px">다시 불러오기</button>`); } }
+  if (turn === loading) loading = 0;
 };
 const feedDlg = $("#feedDlg"), upDlg = $("#upDlg"), sv = $("#sv");
-const openFeed = async () => {
-  upDlg.close(); sortSnaps(); renderFeed(); if (!feedDlg.open) feedDlg.showModal(); $("#feedList").scrollTop = 0;
-  try { if (await loadSnaps()) { sortSnaps(); renderFeed(); renderSnap(true); } } catch { toast("사진을 새로 불러오지 못했습니다"); }
+const openFeed = e => {
+  if (e && e.currentTarget.id === "upFeed") pickSort("new", true);
+  upDlg.close(); if (!feedDlg.open) feedDlg.showModal(); loadMore(true);
 };
+const pickSort = (v, quiet) => { sort = v; document.querySelectorAll("[data-sort]").forEach(x => x.setAttribute("aria-pressed", x.dataset.sort === v)); if (!quiet) loadMore(true); };
+$("#feedList").addEventListener("scroll", e => { const l = e.currentTarget; if (more && l.scrollHeight - l.scrollTop - l.clientHeight < 900) loadMore(); }, { passive: true });
+$("#feedList").addEventListener("click", e => { if (e.target.id === "feedRetry") { if (snaps.length) { more = true; loadMore(); } else loadMore(true); } });
 $("#feedOpen").addEventListener("click", openFeed);
 $("#upFeed").addEventListener("click", openFeed);
-document.querySelectorAll("[data-sort]").forEach(b => b.addEventListener("click", () => {
-  sort = b.dataset.sort; document.querySelectorAll("[data-sort]").forEach(x => x.setAttribute("aria-pressed", x === b)); sortSnaps(); renderFeed(); $("#feedList").scrollTop = 0;
-}));
+document.querySelectorAll("[data-sort]").forEach(b => b.addEventListener("click", () => pickSort(b.dataset.sort)));
 document.querySelectorAll("dialog [data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
 [feedDlg, upDlg].forEach(d => d.addEventListener("close", () => renderSnap(true)));
 $("#feedList").addEventListener("click", e => {
   const b = e.target.closest("[data-view]"); if (!b) return;
   const s = viewing = snaps.find(x => x.id === b.dataset.view);
   const img = $("#svImg"); img.dataset.altSrc = `https://drive.google.com/thumbnail?id=${encodeURIComponent(s.file)}&sz=w1600`; img.src = snapUrl(s, 1600); img.alt = `${s.name}님이 올린 사진`;
-  $("#svName").textContent = s.name; $("#svHeart").innerHTML = heartBtn(s); $("#svDel").hidden = !s.mine; sv.showModal();
+  $("#svName").textContent = s.name; $("#svHeart").innerHTML = heartBtn(s); $("#svDel").hidden = !mine.has(s.id); sv.showModal();
 });
 sv.addEventListener("close", () => { $("#svImg").removeAttribute("src"); $("#svHeart").innerHTML = ""; });
 $("#svDel").addEventListener("click", async e => {
   if (!confirm("이 사진을 지울까요? 받은 하트도 함께 사라져요.")) return;
   const s = viewing, btn = e.currentTarget; btn.disabled = true;
-  try { const r = await api({ action: "snapDelete", id: s.id, voter }); if (!r.ok) throw 0; snaps = snaps.filter(x => x.id !== s.id); sv.close(); renderFeed(); toast("사진을 지웠습니다"); }
+  try { const r = await api({ action: "snapDelete", id: s.id, voter }); if (!r.ok && r.why !== "none") throw 0; mine.delete(s.id); saveMine(); snaps = snaps.filter(x => x.id !== s.id); fan = fan.filter(x => x.id !== s.id); sv.close(); loadMore(true); toast("사진을 지웠습니다"); }
   catch { toast("지우지 못했습니다. 다시 시도해 주세요"); }
   btn.disabled = false;
 });
@@ -716,7 +749,9 @@ const shrink = file => new Promise((ok, no) => {
 const renderUp = () => {
   document.querySelectorAll("#upGrid .pk").forEach(x => x.remove());
   $("#upAdd").insertAdjacentHTML("beforebegin", picks.map((p, i) => `<div class="pk"><img src="${p.url}" alt="고른 사진 ${i + 1}"><button class="rm" type="button" data-rm="${i}" aria-label="사진 ${i + 1} 빼기" ${busy ? "hidden" : ""}></button></div>`).join(""));
-  $("#upAdd").hidden = busy || picks.length >= UP_MAX;
+  const room = Math.max(0, UP_TOTAL - mine.size);
+  $("#upLeft").textContent = busy ? "다 올라갈 때까지 화면을 켜 두세요" : !room ? "20장을 모두 올리셨어요. 감사합니다" : mine.size ? `${room}장 더 올릴 수 있어요. 한 번에 ${UP_MAX}장씩 고를 수 있어요` : `한 분이 ${UP_TOTAL}장까지, 한 번에 ${UP_MAX}장씩 올릴 수 있어요`;
+  $("#upAdd").hidden = busy || picks.length >= Math.min(UP_MAX, room);
   $("#upSend").disabled = busy || !picks.length;
   if (!busy) $("#upSend").textContent = picks.length ? `사진 ${picks.length}장 올리기` : "사진을 골라주세요";
 };
@@ -724,8 +759,9 @@ const openUp = () => { feedDlg.close(); $("#upDone").hidden = true; $("#upForm")
 $("#upOpen").addEventListener("click", openUp); $("#feedUp").addEventListener("click", openUp); $("#upMore").addEventListener("click", openUp);
 $("#upFile").addEventListener("change", e => {
   const files = [...e.target.files].filter(f => !f.type || f.type.startsWith("image/")); e.target.value = "";
-  if (picks.length + files.length > UP_MAX) toast(`한 번에 ${UP_MAX}장까지 올릴 수 있어요`);
-  files.slice(0, UP_MAX - picks.length).forEach(f => picks.push({ file: f, url: URL.createObjectURL(f) })); renderUp();
+  const max = Math.min(UP_MAX, UP_TOTAL - mine.size);
+  if (picks.length + files.length > max) toast(max < UP_MAX ? `${max}장 더 올릴 수 있어요` : `한 번에 ${UP_MAX}장까지 고를 수 있어요`);
+  files.slice(0, max - picks.length).forEach(f => picks.push({ id: uuid(), file: f, url: URL.createObjectURL(f) })); renderUp();
 });
 $("#upGrid").addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (!b || busy) return; URL.revokeObjectURL(picks.splice(+b.dataset.rm, 1)[0].url); renderUp(); });
 $("#upPhone").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, ""); });
@@ -737,19 +773,20 @@ $("#upForm").addEventListener("submit", async ev => {
   if (!/^\d{4}$/.test(phone)) { toast("전화번호 뒤 4자리를 입력해 주세요"); $("#upPhone").focus(); return; }
   if (!$("#upAgree").checked) { toast("사진 공개에 동의해 주세요"); $("#upAgree").focus(); return; }
   busy = true; renderUp();
-  const total = picks.length, why = { closed: "사진 올리기가 마감되었습니다", many: "올릴 수 있는 사진 수를 넘었어요" }; let n = 0, err = "";
+  const total = picks.length, why = { closed: "사진 올리기가 마감되었습니다", many: "한 분이 20장까지 올릴 수 있어요" }; let n = 0, err = "";
   while (picks.length && !err) {
-    $("#upSend").textContent = `${total}장 중 ${++n}장째 올리는 중`;
+    const step = `${total}장 중 ${++n}장째 올리는 중`; $("#upSend").textContent = step;
     try {
       const data = await shrink(picks[0].file);
-      const r = await api({ action: "snap", name, phone, voter, data });
-      if (r.ok) { URL.revokeObjectURL(picks.shift().url); renderUp(); } else err = why[r.why] || "올리지 못했습니다. 다시 시도해 주세요";
+      const id = picks[0].id;
+      const r = await retry(() => { $("#upSend").textContent = step; return Promise.race([api({ action: "snap", id, name, phone, voter, data }), wait(90000).then(() => { throw new Error("timeout"); })]); }, 20, () => { $("#upSend").textContent = navigator.onLine === false ? "인터넷 연결을 확인해 주세요" : "지금 붐벼요. 곧 다시 올릴게요"; });
+      if (r.ok) { mine.set(id, { file: r.file, name, at: Date.now() }); saveMine(); URL.revokeObjectURL(picks.shift().url); renderUp(); } else err = why[r.why] || "올리지 못했습니다. 다시 시도해 주세요";
     } catch (e) { err = e.message === "decode" ? "열 수 없는 사진이 있어요. 다른 사진을 골라주세요" : "연결이 끊겼어요. 다시 눌러주세요"; }
   }
   busy = false; renderUp();
   if (err) { toast(total > picks.length ? `${total - picks.length}장은 올렸어요. ${err}` : err); }
   else { $("#upForm").hidden = true; $("#upDone").hidden = false; }
-  loadSnaps().then(ok => ok && renderSnap(true)).catch(() => {});
+  loadFan().then(ok => ok && renderSnap(true)).catch(() => {});
 });
 upDlg.addEventListener("cancel", e => { if (busy) e.preventDefault(); });
 window.addEventListener("beforeunload", e => { if (busy) e.preventDefault(); });
