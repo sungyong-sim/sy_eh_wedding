@@ -176,6 +176,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .snap dl{margin:30px 0 0;border-top:1px solid var(--rule);font-size:14px}
 .snap dl div{display:flex;justify-content:space-between;gap:12px;padding:11px 4px;border-bottom:1px solid var(--rule)}
 .snap dt{font-weight:500}.snap dd{margin:0;color:#5f564e}
+.block .pola{color:var(--ink)}
+.snap.block dl,.snap.block dl div{border-color:color-mix(in srgb,currentColor 30%,transparent)}
+.snap.block dd{color:inherit;opacity:.85}
 .snap .win{margin-top:18px;font-size:16px;font-weight:500;word-break:keep-all}
 .sheet{width:100%;max-width:480px;height:100vh;height:100dvh;max-height:none;margin:0 auto;padding:0;border:0;background:var(--paper) url("paper.jpg") center top/100% auto;color:var(--ink);word-break:keep-all}
 .sheet[open]{display:flex;flex-direction:column}
@@ -341,22 +344,6 @@ h2.script::after{content:"";display:block;width:84px;height:13px;margin:12px aut
   <p class="lbc" id="lbCount"></p>
 </dialog>
 
-<!-- 하객 사진 이벤트: 예식장 QR카드가 #photo 로 연결됨. 서버(apps-script/Code.gs)가 준비되기 전에는 숨김 -->
-<section class="snap" id="photo" hidden>
-  <h2 class="script">Guest Snap</h2>
-  <p class="msg2">예식 날 찍은 사진을 올려주세요.<br>하트를 가장 많이 받은 분께<br>선물을 드립니다.</p>
-  <div class="fan" id="snapFan" aria-hidden="true"></div>
-  <div class="acts">
-    <button class="pill fill" id="upOpen" type="button" disabled>불러오는 중</button>
-    <button class="pill" id="feedOpen" type="button" hidden>사진 구경하고 하트 누르기</button>
-  </div>
-  <p class="win" id="snapWin" hidden></p>
-  <dl>
-    <div><dt>사진 올리기</dt><dd>4월 10일(토) 밤 12시까지</dd></div>
-    <div><dt>하트 누르기</dt><dd>4월 11일(일) 밤 12시까지</dd></div>
-    <div><dt>선물 발표</dt><dd>4월 12일(월) 이 페이지에서</dd></div>
-  </dl>
-</section>
 
 <dialog class="sheet" id="upDlg" aria-labelledby="upTitle">
   <div class="bar"><button type="button" data-close aria-label="닫기">‹</button><h2 class="script" id="upTitle" tabindex="-1" autofocus>Guest Snap</h2></div>
@@ -437,7 +424,24 @@ h2.script::after{content:"";display:block;width:84px;height:13px;margin:12px aut
 </section>
 
 
-<footer class="foot block" style="text-align:center">
+<!-- 하객 사진 이벤트: 예식장 QR카드가 #photo 로 연결됨. 서버(apps-script/Code.gs)가 준비되기 전에는 숨김. 보이면 아래 마무리(foot)는 종이색으로 바뀌어 색이 번갈아 나옴 -->
+<section class="snap block" id="photo" hidden>
+  <h2 class="script">Guest Snap</h2>
+  <p class="msg2">예식 날 찍은 사진을 올려주세요.<br>하트를 가장 많이 받은 분께<br>선물을 드립니다.</p>
+  <div class="fan" id="snapFan" aria-hidden="true"></div>
+  <div class="acts">
+    <button class="pill fill" id="upOpen" type="button" disabled>불러오는 중</button>
+    <button class="pill" id="feedOpen" type="button" hidden>사진 구경하고 하트 누르기</button>
+  </div>
+  <p class="win" id="snapWin" hidden></p>
+  <dl>
+    <div><dt>사진 올리기</dt><dd>4월 10일(토) 낮 12시 ~ 밤 12시</dd></div>
+    <div><dt>하트 누르기</dt><dd>4월 11일(일) 밤 12시까지</dd></div>
+    <div><dt>선물 발표</dt><dd>4월 12일(월) 이 페이지에서</dd></div>
+  </dl>
+</section>
+
+<footer class="foot block" id="foot" style="text-align:center">
   <svg class="squiggle" aria-hidden="true"><use href="#sq"/></svg>
   <p class="script">Thank you</p>
   <p class="from">함께해 주셔서 감사합니다<br><span class="mute">성용 · 은현 올림</span></p>
@@ -582,7 +586,7 @@ rf.addEventListener("submit", async ev => {
 // ── 하객 사진 이벤트 ──
 // 날짜를 바꾸면 apps-script/Code.gs 의 SNAP 과 위 #photo 안내 문구도 함께 바꿀 것
 // 예식 전 시험: 주소를 ?snap=test#photo 로 열면 미리 올려볼 수 있음
-const SNAP_OPEN = new Date("2027-04-10T00:00:00+09:00"), SNAP_UP_END = new Date("2027-04-11T00:00:00+09:00"), SNAP_HEART_END = new Date("2027-04-12T00:00:00+09:00");
+const SNAP_OPEN = new Date("2027-04-10T12:00:00+09:00"), SNAP_UP_END = new Date("2027-04-11T00:00:00+09:00"), SNAP_HEART_END = new Date("2027-04-12T00:00:00+09:00");
 const snapTest = new URLSearchParams(location.search).get("snap") === "test";
 const canUp = () => (snapTest || new Date() >= SNAP_OPEN) && new Date() < SNAP_UP_END;
 const canHeart = () => new Date() < SNAP_HEART_END;
@@ -620,9 +624,9 @@ const renderSnap = ready => {
     ? [top[1], top[2], top[0]].map(s => `<div class="pola">${snapImg(s, 400)}<p>${HEART}<span>${s.likes}</span></p></div>`).join("")
     : [3, 2, 1].map(i => `<div class="pola"><img src="snap/sample${i}.svg" alt=""><p>${HEART}</p></div>`).join("");
   const up = $("#upOpen"), ended = new Date() >= SNAP_UP_END;
-  up.disabled = !ready || !canUp();
+  up.disabled = !ready;
   up.hidden = ended;
-  up.textContent = !ready ? "준비 중이에요" : canUp() ? "사진 올리기" : "4월 10일 예식 날에 열려요";
+  up.textContent = ready ? "사진 올리기" : "준비 중이에요";
   $("#feedOpen").hidden = !ready || (!canUp() && !ended && !info.total);
   $("#feedOpen").textContent = canHeart() ? "사진 구경하고 하트 누르기" : "사진 구경하기";
   $("#feedBot").hidden = !canUp();
@@ -638,14 +642,15 @@ const getSnaps = async q => {
   return r;
 };
 const loadFan = async () => { const r = await getSnaps("sort=heart"); if (r) fan = r.snaps.slice(0, 3); return !!r; };
+const showSnap = () => { $("#photo").hidden = false; $("#foot").classList.remove("block"); };
 const toPhoto = () => { if (location.hash === "#photo") $("#photo").scrollIntoView(); };
 const startSnap = async () => {
   const byQr = location.hash === "#photo";
-  if (byQr) { $("#photo").hidden = false; renderSnap(false); $("#upOpen").textContent = "불러오는 중"; requestAnimationFrame(toPhoto); }
+  if (byQr) { showSnap(); renderSnap(false); $("#upOpen").textContent = "불러오는 중"; requestAnimationFrame(toPhoto); }
   for (let i = 0; i < 4; i++) {
     try {
       const ready = await loadFan();
-      if (ready || byQr) { $("#photo").hidden = false; renderSnap(ready); }
+      if (ready || byQr) { showSnap(); renderSnap(ready); }
       return;
     } catch { await wait(1500 + Math.random() * 2500); }
   }
@@ -755,7 +760,10 @@ const renderUp = () => {
   $("#upSend").disabled = busy || !picks.length;
   if (!busy) $("#upSend").textContent = picks.length ? `사진 ${picks.length}장 올리기` : "사진을 골라주세요";
 };
-const openUp = () => { feedDlg.close(); $("#upDone").hidden = true; $("#upForm").hidden = false; renderUp(); if (!upDlg.open) upDlg.showModal(); };
+const openUp = () => {
+  // 열리기 전·마감 뒤에는 안내만
+  if (!canUp()) { toast(new Date() < SNAP_OPEN ? "4월 10일(토) 낮 12시부터 올릴 수 있어요" : "사진 올리기가 마감되었어요"); return; }
+  feedDlg.close(); $("#upDone").hidden = true; $("#upForm").hidden = false; renderUp(); if (!upDlg.open) upDlg.showModal(); };
 $("#upOpen").addEventListener("click", openUp); $("#feedUp").addEventListener("click", openUp); $("#upMore").addEventListener("click", openUp);
 $("#upFile").addEventListener("change", e => {
   const files = [...e.target.files].filter(f => !f.type || f.type.startsWith("image/")); e.target.value = "";
