@@ -590,7 +590,7 @@ const SNAP_OPEN = new Date("2027-04-10T12:00:00+09:00"), SNAP_UP_END = new Date(
 const snapTest = new URLSearchParams(location.search).get("snap") === "test";
 const canUp = () => (snapTest || new Date() >= SNAP_OPEN) && new Date() < SNAP_UP_END;
 const canHeart = () => new Date() < SNAP_HEART_END;
-const UP_TOTAL = 20, UP_MAX = 10; // 한 사람 전체 / 한 번에 고르는 수 (한 번에 많으면 폰이 느려짐)
+const UP_TOTAL = 20, UP_MAX = 20; // 한 사람 전체 / 한 번에 고르는 수 (한 번에 많으면 폰이 느려짐)
 // 하트 중복을 막기 위한 기기별 임의 값 (개인정보 아님)
 const voter = (() => {
   const make = () => "v" + [...crypto.getRandomValues(new Uint8Array(12))].map(x => x.toString(16).padStart(2, "0")).join("");
@@ -755,7 +755,7 @@ const renderUp = () => {
   document.querySelectorAll("#upGrid .pk").forEach(x => x.remove());
   $("#upAdd").insertAdjacentHTML("beforebegin", picks.map((p, i) => `<div class="pk"><img src="${p.url}" alt="고른 사진 ${i + 1}"><button class="rm" type="button" data-rm="${i}" aria-label="사진 ${i + 1} 빼기" ${busy ? "hidden" : ""}></button></div>`).join(""));
   const room = Math.max(0, UP_TOTAL - mine.size);
-  $("#upLeft").textContent = busy ? "다 올라갈 때까지 화면을 켜 두세요" : !room ? "20장을 모두 올리셨어요. 감사합니다" : mine.size ? `${room}장 더 올릴 수 있어요. 한 번에 ${UP_MAX}장씩 고를 수 있어요` : `한 분이 ${UP_TOTAL}장까지, 한 번에 ${UP_MAX}장씩 올릴 수 있어요`;
+  $("#upLeft").textContent = busy ? "다 올라갈 때까지 화면을 켜 두세요" : !room ? "20장을 모두 올리셨어요. 감사합니다" : mine.size ? `${room}장 더 올릴 수 있어요` : `한 분이 ${UP_TOTAL}장까지 올릴 수 있어요`;
   $("#upAdd").hidden = busy || picks.length >= Math.min(UP_MAX, room);
   $("#upSend").disabled = busy || !picks.length;
   if (!busy) $("#upSend").textContent = picks.length ? `사진 ${picks.length}장 올리기` : "사진을 골라주세요";
