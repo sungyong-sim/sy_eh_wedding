@@ -67,7 +67,7 @@ function doPost(e) {
      - 선정 칸에 아무 글자나 쓰면(예: 1등) 하트 마감 뒤 청첩장에 당첨자로 발표됨
    하트 시트: 사진id | 기기 | 하트(1 누름, 0 취소) | 시각. 사진·기기마다 마지막 줄만 유효 */
 const SNAP = {
-  uploadUntil: new Date("2027-04-11T00:00:00+09:00"),
+  uploadUntil: new Date("2027-04-12T00:00:00+09:00"),
   heartUntil: new Date("2027-04-12T00:00:00+09:00"),
   folder: "하객 사진",
   perDevice: 20,          // 한 사람(기기)이 올릴 수 있는 사진 수. index.html 의 UP_TOTAL 과 같게
