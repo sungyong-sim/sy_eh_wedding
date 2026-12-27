@@ -643,6 +643,15 @@ const getSnaps = async q => {
 };
 const loadFan = async () => { const r = await getSnaps("sort=heart"); if (r) fan = r.snaps.slice(0, 3); return !!r; };
 const showSnap = () => { $("#photo").hidden = false; $("#foot").classList.remove("block"); };
+// 시트에서 지운(또는 숨긴) 사진은 이 기기의 '내 사진'에서도 빼서 남은 장수를 맞춤
+// 방금 올린 사진은 서버 목록에 늦게 잡힐 수 있어 2분 지난 것만 확인
+const syncMine = async () => {
+  const old = [...mine].filter(([, m]) => Date.now() - (m.at || 0) > 120000).map(([id]) => id);
+  if (!old.length) return;
+  const r = await getSnaps(`ids=${old.join(",")}`); if (!r) return;
+  const have = new Set(r.snaps.map(x => x.id)), gone = old.filter(id => !have.has(id));
+  if (gone.length) { gone.forEach(id => mine.delete(id)); saveMine(); }
+};
 const toPhoto = () => { if (location.hash === "#photo") $("#photo").scrollIntoView(); };
 const startSnap = async () => {
   const byQr = location.hash === "#photo";
@@ -651,6 +660,7 @@ const startSnap = async () => {
     try {
       const ready = await loadFan();
       if (ready || byQr) { showSnap(); renderSnap(ready); }
+      if (ready) syncMine().catch(() => {});
       return;
     } catch { await wait(1500 + Math.random() * 2500); }
   }
