@@ -451,7 +451,7 @@ h2.script::after{content:"";display:block;width:84px;height:13px;margin:12px aut
 { const t = new URLSearchParams(location.search).get("theme"); if (["peach","brown","paper"].includes(t)) document.documentElement.dataset.theme = t; }
 {
 // 실제 방명록 연동 시 Google Apps Script 웹앱 URL 입력 (외부 호스팅에서만 동작)
-const GAS_URL = "https://script.google.com/macros/s/AKfycbyAVARHTqROFF5sk2qRSiDVYxum7mRnP7ftjN0fVMi2mGsD2TgCxQLAK64AhlrD1DT5/exec";
+const GAS_URL = "https://script.google.com/macros/s/AKfycbz-sbJGO9CAR81JBMkUHv8kc5qkfmx6Q_gTCMVf7EkbGP_euP3giqVWVdFbstbhnunq/exec";
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast = t => { const el = $("#toast"); const d = [...document.querySelectorAll("dialog[open]")].pop(); (d || $(".wrap")).appendChild(el); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1600); };
